@@ -1,0 +1,11 @@
+# Netlify settings for the Next.js app.
+# Netlify must build from the branch that has the site on it (main, once the PR is merged).
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
