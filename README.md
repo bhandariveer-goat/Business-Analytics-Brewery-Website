@@ -6,7 +6,7 @@ A school business-plan project: the website for a family-friendly brewery and be
 
 ## Run it
 
-You need Node.js 20 or newer.
+You need Node.js 20.9 or newer.
 
 ```bash
 npm install
