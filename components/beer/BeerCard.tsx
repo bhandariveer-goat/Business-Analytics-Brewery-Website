@@ -15,13 +15,13 @@ export function SeasonTag({ beer }: { beer: Beer }) {
   );
 }
 
-export function BeerCard({ beer, headingLevel = "h3" }: { beer: Beer; headingLevel?: "h2" | "h3" }) {
+export function BeerCard({ beer, headingLevel = "h3", index = 0 }: { beer: Beer; headingLevel?: "h2" | "h3"; index?: number }) {
   const H = headingLevel;
   const available = isAvailable(beer);
   return (
-    <article className="group relative flex flex-col">
+    <article data-reveal className="group relative flex flex-col" style={{ ["--reveal-delay" as string]: `${(index % 5) * 70}ms` }}>
       <div className="relative flex aspect-[4/5] items-end justify-center overflow-hidden rounded-[var(--radius-card)] bg-dune px-[22%] pb-[9%] pt-[12%] transition-colors duration-200 group-hover:bg-[#e9dfcb]">
-        <Can beer={beer} labelled={false} className="h-full w-auto transition-transform duration-300 ease-[var(--ease-calm)] group-hover:-translate-y-1.5" />
+        <Can beer={beer} labelled={false} className="can-hover h-full w-auto" />
         {!available && (
           <span className="absolute left-3 top-3 rounded-full bg-shell px-3 py-1 text-xs font-semibold text-harbor">
             Back {beer.availability.split(" to ")[0]}

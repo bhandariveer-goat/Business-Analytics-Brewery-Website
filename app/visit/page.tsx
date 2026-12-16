@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
-import { Container, PhotoPlaceholder, SectionHeading } from "@/components/ui/layout";
+import { Container, Photo, SectionHeading } from "@/components/ui/layout";
+import { Can } from "@/components/can/Can";
+import { StrandMap } from "@/components/site/StrandMap";
+import { AVAILABLE_BEERS } from "@/data/beers";
 import { AccessIcon, ClockIcon, KidIcon, PinIcon } from "@/components/ui/icons";
 import { MENU } from "@/data/menu";
 import { SITE, fullAddress } from "@/data/site";
@@ -54,10 +57,21 @@ export default function VisitPage() {
 
       <section aria-label="Photos of the garden" className="pb-16 lg:pb-24">
         <Container className="grid gap-4 sm:grid-cols-3">
-          <PhotoPlaceholder label="wide shot of the garden at golden hour, string lights on, every table full" className="aspect-[4/3] sm:col-span-2 sm:aspect-auto sm:min-h-[420px]" />
+          <Photo
+            src="/images/hero-beach.jpg"
+            alt="The beach near the brewery at sunset, with sea oats on the dunes"
+            className="aspect-[4/3] sm:col-span-2 sm:aspect-auto sm:min-h-[420px]"
+            position="30% 60%"
+            caption="Close enough to the beach that sandy feet are normal here."
+            sizes="(min-width: 640px) 66vw, 100vw"
+          />
           <div className="grid gap-4">
-            <PhotoPlaceholder label="two kids on the climbing dome in the fenced play area" className="aspect-[4/3]" />
-            <PhotoPlaceholder label="flight of five beers on a wooden paddle" className="aspect-[4/3]" />
+            <Photo src="/images/brewer-zest.jpg" alt="A brewer adding citrus zest to the kettle" className="aspect-[4/3]" position="66% 50%" caption="Brewed behind the bar." sizes="(min-width: 640px) 33vw, 100vw" />
+            <div className="flex aspect-[4/3] items-end justify-center overflow-hidden rounded-[var(--radius-card)] bg-navy px-6 pt-6">
+              {AVAILABLE_BEERS.map((b, i) => (
+                <Can key={b.slug} beer={b} labelled={false} cold={i === 0} className={`h-[88%] w-auto ${i > 0 ? "-ml-[9%]" : ""}`} />
+              ))}
+            </div>
           </div>
         </Container>
       </section>
@@ -97,7 +111,7 @@ export default function VisitPage() {
         <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <SectionHeading id="menu-title" eyebrow="Kitchen" title="From the same farms" lead="A short menu that changes with what our partners are picking. Here's a preview." />
-            <PhotoPlaceholder label="shrimp tacos and a pint of Low Tide on a picnic table" className="mt-8 aspect-[4/3]" />
+            <Photo src="/images/farm-satsumas.jpg" alt="Satsumas picked into a wooden crate" className="mt-8 aspect-[4/3]" position="40% 50%" caption="This month's fruit goes into the beer and onto the menu." />
           </div>
           <div className="space-y-10">
             {MENU.map((section) => (
@@ -131,22 +145,8 @@ export default function VisitPage() {
 
       <section aria-labelledby="map-title" className="border-t border-driftwood bg-dune py-16 lg:py-24">
         <Container className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-          <div role="img" aria-label="Map placeholder: an embedded map of the brewery location goes here" className="photo-placeholder relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)]">
-            <svg viewBox="0 0 400 250" className="absolute inset-0 h-full w-full" aria-hidden="true">
-              <path d="M300 0 C290 60 310 120 295 250 L400 250 L400 0 Z" fill="#cfe0e6" />
-              <path d="M0 140 L300 110 M120 0 L150 250 M0 60 L295 70 M220 0 L235 250" stroke="#fcfaf5" strokeWidth="7" />
-              <path d="M0 140 L300 110 M120 0 L150 250" stroke="#e2d6be" strokeWidth="1" />
-              <g transform="translate(176 96)">
-                <path d="M0 -26 C-11 -26 -17 -18 -17 -10 C-17 3 0 16 0 16 C0 16 17 3 17 -10 C17 -18 11 -26 0 -26 Z" fill="#13294B" />
-                <circle cx="0" cy="-10" r="5.5" fill="#fbf8f1" />
-              </g>
-              <text x="318" y="130" fill="#3d4f6b" style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, letterSpacing: "0.12em" }}>
-                ATLANTIC
-              </text>
-            </svg>
-            <p className="absolute bottom-3 left-3 rounded-lg bg-shell/90 px-3 py-2 text-[0.8rem] text-harbor">
-              <span className="font-semibold">Map:</span> embed of the brewery location goes here
-            </p>
+          <div className="overflow-hidden rounded-[var(--radius-card)] border border-driftwood">
+            <StrandMap className="block h-auto w-full" title="Map of the Grand Strand with the brewery and garden in Myrtle Beach" />
           </div>
           <div>
             <h2 id="map-title" className="text-[1.75rem] sm:text-[2.25rem]">

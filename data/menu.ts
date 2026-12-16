@@ -30,7 +30,7 @@ export const MENU: { section: string; note?: string; items: MenuItem[] }[] = [
         name: "Hush puppies",
         description: "Stone-ground cornmeal with honey butter.",
         price: 8,
-        source: "Cornmeal from [Mill Name]",
+        source: "Cornmeal from Long Furrow Grain",
       },
     ],
   },
@@ -41,7 +41,7 @@ export const MENU: { section: string; note?: string; items: MenuItem[] }[] = [
         name: "Shrimp tacos",
         description: "Local shrimp, cabbage slaw, lime crema, corn tortillas.",
         price: 16,
-        source: "Shrimp from [Dock or Boat Name]",
+        source: "Shrimp off the boats at Murrells Inlet",
         pairsWith: "Low Tide",
       },
       {
@@ -54,7 +54,7 @@ export const MENU: { section: string; note?: string; items: MenuItem[] }[] = [
         name: "Garden grain bowl",
         description: "Carolina Gold rice, roasted vegetables from the week's farm box, herb dressing.",
         price: 15,
-        source: "Vegetables from [Farm Name]",
+        source: "Vegetables from this week's farm box",
       },
       {
         name: "Pimento cheese burger",

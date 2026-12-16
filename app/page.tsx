@@ -3,13 +3,13 @@ import { BeerCard } from "@/components/beer/BeerCard";
 import { AddSixPackButton } from "@/components/beer/AddSixPack";
 import { Can } from "@/components/can/Can";
 import { SixPack } from "@/components/can/SixPack";
-import { HeroScene } from "@/components/home/HeroScene";
+import { FlavorShowcase } from "@/components/home/FlavorShowcase";
 import { SeasonRow } from "@/components/home/SeasonRow";
 import { Newsletter } from "@/components/site/Newsletter";
 import { ButtonLink } from "@/components/ui/Button";
-import { Container, Eyebrow, PhotoPlaceholder, SectionHeading } from "@/components/ui/layout";
+import { Container, Photo, SectionHeading } from "@/components/ui/layout";
 import { AccessIcon, ArrowRight, ClockIcon, KidIcon, PinIcon } from "@/components/ui/icons";
-import { AVAILABLE_BEERS, CORE_BEERS, CURRENT_SEASON, CURRENT_SEASONAL, SEASONAL_BEERS, SEASONS, SEASON_ORDER, getBeer } from "@/data/beers";
+import { AVAILABLE_BEERS, CORE_BEERS, CURRENT_SEASON, CURRENT_SEASONAL, SEASONAL_BEERS, SEASONS, SEASON_ORDER } from "@/data/beers";
 import { CLUB_PACK_PRICE, PRICES } from "@/data/pricing";
 import { clubQuote } from "@/data/memberships";
 import { SITE, fullAddress } from "@/data/site";
@@ -23,29 +23,23 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="pb-16 pt-8 sm:pt-12 lg:pb-24 lg:pt-14">
-        <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-          <div className="max-w-[560px]">
-            <Eyebrow>Est. 2026 · Myrtle Beach, South Carolina</Eyebrow>
-            <h1 className="mt-4 text-[2.4rem] sm:text-[3.2rem] lg:text-[3.6rem]">Beer from South Carolina farms, and a garden for the whole family.</h1>
-            <p className="mt-6 text-lg text-harbor">
+      <FlavorShowcase />
+
+      {/* Who we are, in one breath */}
+      <section aria-labelledby="intro-title" className="py-16 lg:py-24">
+        <Container className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
+          <h2 id="intro-title" data-reveal className="text-[2.1rem] leading-[1.08] sm:text-[3rem]">
+            Beer from South Carolina farms, and a garden for the whole family.
+          </h2>
+          <div data-reveal style={{ ["--reveal-delay" as string]: "120ms" }}>
+            <p className="text-lg text-harbor">
               Four beers we pour all year, plus one seasonal named for the farm that grew its fruit. The kitchen cooks from the same farms. Kids, grandparents and leashed dogs are all welcome.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/shop" size="lg">
-                Shop Beer
-              </ButtonLink>
-              <ButtonLink href="/visit" size="lg" variant="secondary">
-                Visit the Garden
-              </ButtonLink>
-            </div>
             <p className="mt-5 flex items-center gap-2 text-sm text-slate">
               <ClockIcon className="size-4" />
               Open every day from {SITE.hours[0].open}, and kids are welcome until {SITE.familyHoursEnd}
             </p>
           </div>
-          <HeroScene left={getBeer("low-tide")!} center={seasonal} right={getBeer("sea-oats")!} />
         </Container>
       </section>
 
@@ -53,7 +47,7 @@ export default function HomePage() {
       <section aria-labelledby="seasonal-title" className="bg-dune py-16 lg:py-24">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className="relative mx-auto w-full max-w-[540px]">
+            <div data-reveal className="relative mx-auto w-full max-w-[540px]">
               <SixPack beers={[seasonal]} className="w-full" />
             </div>
             <div className="max-w-[540px]">
@@ -108,8 +102,8 @@ export default function HomePage() {
             </ButtonLink>
           </div>
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-5">
-            {AVAILABLE_BEERS.map((beer) => (
-              <BeerCard key={beer.slug} beer={beer} />
+            {AVAILABLE_BEERS.map((beer, i) => (
+              <BeerCard key={beer.slug} beer={beer} index={i} />
             ))}
           </div>
         </Container>
@@ -119,9 +113,18 @@ export default function HomePage() {
       <section aria-labelledby="farm-title" className="border-t border-driftwood py-16 lg:py-24">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <div className="grid gap-4 sm:grid-cols-[1.4fr_1fr] lg:sticky lg:top-28 lg:self-start">
-            <PhotoPlaceholder label={`satsumas being picked at ${seasonal.farm.name}, late November, crates in the row`} className="aspect-[4/5] sm:row-span-2" />
-            <PhotoPlaceholder label="brewer adding zest to the kettle" className="hidden aspect-square sm:flex" />
-            <PhotoPlaceholder label="cans coming off the canning line" className="hidden aspect-square sm:flex" />
+            <Photo
+              src="/images/farm-satsumas.jpg"
+              alt="Hands picking ripe satsumas into a wooden crate between rows of citrus trees"
+              className="aspect-[4/5] sm:row-span-2"
+              position="38% 50%"
+              caption={`Satsumas at ${seasonal.farm.name}, late November`}
+            />
+            <Photo src="/images/brewer-zest.jpg" alt="A brewer pouring fresh citrus zest into a steaming steel kettle" className="hidden aspect-square sm:block" position="68% 50%" sizes="25vw" />
+            <div className="relative hidden aspect-square items-end justify-center gap-1 overflow-hidden rounded-[var(--radius-card)] bg-navy px-4 pb-5 pt-8 sm:flex">
+              <Can beer={seasonal} labelled={false} cold className="relative z-10 h-full w-auto" />
+              <Can beer={CORE_BEERS[0]} labelled={false} className="-ml-[18%] h-[86%] w-auto opacity-90" />
+            </div>
           </div>
           <div>
             <SectionHeading id="farm-title" eyebrow="Farm to can" title="We know the people who grow our fruit" />
@@ -208,7 +211,13 @@ export default function HomePage() {
       <section aria-labelledby="visit-title" className="py-16 lg:py-24">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-            <PhotoPlaceholder label="the beer garden on a Saturday afternoon: picnic tables, string lights, kids at the sandbox" className="aspect-[4/3] lg:aspect-auto lg:min-h-[480px]" />
+            <Photo
+              src="/images/hero-beach.jpg"
+              alt="The beach near the brewery at sunset, with sea oats on the dunes"
+              className="aspect-[4/3] lg:aspect-auto lg:min-h-[480px]"
+              position="30% 60%"
+              caption="Come straight from the beach. Sandy feet are welcome."
+            />
             <div>
               <SectionHeading id="visit-title" eyebrow="Visit" title="Bring the whole crew" lead="Picnic tables under shade sails, a fenced play area, lawn games, and a kitchen that does more than pretzels." />
               <ul className="mt-8 grid gap-5">

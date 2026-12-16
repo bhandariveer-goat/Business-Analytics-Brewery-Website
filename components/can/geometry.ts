@@ -20,4 +20,9 @@ export const DEF = {
   crestTop: "mbb-crest-top-arc",
   crestBottom: "mbb-crest-bottom-arc",
   carrierShade: "mbb-carrier-shade",
+  spec: "mbb-can-spec",
+  vshade: "mbb-can-vshade",
+  metal: "mbb-can-metal",
+  lidInner: "mbb-can-lid-inner",
+  drop: "mbb-can-drop",
 } as const;

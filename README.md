@@ -18,6 +18,8 @@ npm run dev
 
 Then open http://localhost:3000. The first visit shows the 21+ age gate; your answer is remembered in the browser.
 
+The live site is at https://myrtlebeachbrewery.netlify.app. Netlify rebuilds it whenever `main` changes.
+
 For a production build (what you'd present from):
 
 ```bash
@@ -46,7 +48,7 @@ Everything editable lives in `/data`. Change a value there and every page that u
 | Food menu | `data/menu.ts` | |
 | Find Beer list | `data/accounts.ts` | |
 
-To fill in a farm partner, replace `"[Farm Name]"` in that beer's `farm.name`, and for seasonal beers also in `name` (for example `"[Farm Name] Strawberry Wheat"` becomes `"Smith Farms Strawberry Wheat"`). The can label picks it up automatically.
+The farm names on the cans (Hollins Point Citrus, Red Clay Berry Farm and the rest), the street address, the phone number and the bars on Find Beer are fictional stand-ins for the business plan. To use a real farm partner, change that beer's `farm.name` and `farm.location`, and for seasonal beers also `name` (for example `"Red Clay Strawberry Wheat"`). The can label picks it up automatically. Real candidate farms, with sources, are in [`docs/farm-partners.md`](docs/farm-partners.md).
 
 To add a beer, copy an entry in `BEERS` and change it. Pick a `band` color and one of the existing drawings (`satsuma`, `strawberry`, `watermelon`, `apple`, `wave`, `seaOats`, `sunset`, `sun`). Drawings are in `components/can/illustrations.tsx`.
 
@@ -80,11 +82,18 @@ The design plan (palette, fonts, can label grid, site map) is in [`docs/design-p
 
 ## Tech
 
-Next.js 16 (App Router), TypeScript and Tailwind CSS 4. The crest, cans, carriers and illustrations are SVG components in `components/brand` and `components/can`; there are no image files. Cart, orders and memberships are kept in `localStorage` through a small store in `lib/store.ts`. Photo spots are labeled placeholder blocks that say which photo goes there.
+Next.js 16 (App Router), TypeScript and Tailwind CSS 4. The crest, cans, carriers, shipping box and Grand Strand map are SVG components in `components/brand`, `components/can` and `components/site`. Cart, orders and memberships are kept in `localStorage` through a small store in `lib/store.ts`.
+
+The home page hero (`components/home/FlavorShowcase.tsx`) cycles through all eight beers every 5.2 seconds. It pauses on hover, on keyboard focus and with its pause button, and it doesn't auto-play for visitors whose device asks for reduced motion. Sections fade up as they scroll into view (`components/site/Reveal.tsx`).
+
+### Photos
+
+The three photos in `public/images` (the beach, satsumas being picked, a brewer adding zest) are AI-generated. More couldn't be made in one day on the free image plan, so the garden, kids' area, beer flight, tacos, packaging and bartender shots aren't on the site yet. Those spots use product renders instead. To add a photo later, drop it in `public/images` and use the `Photo` component from `components/ui/layout.tsx`.
 
 ## Before a real launch
 
 - Check `SHIPPABLE_STATES` against each state's current alcohol shipping law and the carrier's rules.
 - Confirm the Myrtle Beach sales tax rate for beer (`SALES_TAX_RATE` is a placeholder).
-- Replace `[Farm Name]`, `[Street address]` and the other bracketed placeholders.
+- Replace the fictional farm names, address, phone and Find Beer accounts with real ones (with each farm's permission).
+- Swap the AI-generated photos for real photos of the garden and team once they exist.
 - Replace the demo checkout with a real payment provider and age verification service.
