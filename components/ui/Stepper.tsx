@@ -25,13 +25,13 @@ export function Stepper({
       : "grid size-11 place-items-center rounded-lg text-navy hover:bg-dune disabled:opacity-35 disabled:hover:bg-transparent";
   return (
     <div className="inline-flex items-center rounded-xl border border-driftwood bg-shell" role="group" aria-label={`Quantity, ${label}`}>
-      <button type="button" className={btn} onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} aria-label={`Remove one, ${label}`}>
+      <button type="button" className={btn} onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} aria-label={`One fewer, ${label}`}>
         <MinusIcon className="size-4" />
       </button>
       <span className={`${size === "sm" ? "w-7" : "w-9"} text-center font-semibold tabular-nums`} aria-live="polite">
         {value}
       </span>
-      <button type="button" className={btn} onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label={`Add one, ${label}`}>
+      <button type="button" className={btn} onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label={`One more, ${label}`}>
         <PlusIcon className="size-4" />
       </button>
     </div>

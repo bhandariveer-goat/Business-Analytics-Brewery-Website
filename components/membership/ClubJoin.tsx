@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AddressFields, validateAddress, type AddressErrors } from "@/components/checkout/AddressFields";
 import { SixPack } from "@/components/can/SixPack";
-import { CanPicker, cansList, fillRemaining } from "@/components/shop/CanPicker";
+import { CanPicker, fillRemaining, sampleSix } from "@/components/shop/CanPicker";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Checkbox, RadioCard, TextField } from "@/components/ui/Field";
 import { BoxIcon, IdIcon, StoreIcon, TruckIcon } from "@/components/ui/icons";
@@ -135,7 +135,7 @@ export function ClubJoin() {
       .map(([k, v]) => [k.slice(4), v]),
   );
   const shownMix = custom ? mix : curatedMix(packs);
-  const firstSix = cansList(AVAILABLE_BEERS, shownMix).slice(0, 6);
+  const firstSix = sampleSix(AVAILABLE_BEERS, shownMix);
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">

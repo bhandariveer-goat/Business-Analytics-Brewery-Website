@@ -70,7 +70,7 @@ export default function VisitPage() {
               <KidIcon className="size-7" />
               <h3 className="mt-4 text-[1.35rem]">Kids and family hours</h3>
               <p className="mt-2 text-harbor">
-                Kids are welcome with an adult every day until {SITE.familyHoursEnd}. The play area is fenced, shaded and has a single gate facing the tables. We keep high chairs, a kids&apos; menu, crayons, and changing tables in both restrooms.
+                Kids are welcome with an adult every day until {SITE.familyHoursEnd}, and the play area is fenced and shaded, with one gate that faces the tables. We keep high chairs, a kids&apos; menu, crayons, and changing tables in both restrooms.
               </p>
             </article>
             <article className="rounded-[var(--radius-card)] bg-shell p-6">

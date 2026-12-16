@@ -7,7 +7,7 @@ import { Faq } from "@/components/ui/Faq";
 import { CheckIcon } from "@/components/ui/icons";
 import { Container, SectionHeading } from "@/components/ui/layout";
 import { CORE_BEERS, CURRENT_SEASONAL } from "@/data/beers";
-import { CLUB_FAQ, CLUB_FREQUENCIES, CLUB_PERKS, CLUB_TIERS, TRADE_FAQ, TRADE_PERKS, TRADE_SCHEDULES, clubQuote } from "@/data/memberships";
+import { CLUB_FAQ, CLUB_FREQUENCIES, TRADE_CUTOFF_DAYS, CLUB_PERKS, CLUB_TIERS, TRADE_FAQ, TRADE_PERKS, TRADE_SCHEDULES, clubQuote } from "@/data/memberships";
 import { CLUB, CLUB_PACK_PRICE, PRICES, SHIPPING_RATES, TRADE_TIERS } from "@/data/pricing";
 import { money } from "@/lib/format";
 
@@ -20,9 +20,9 @@ const compare: [string, string, string][] = [
   ["Who it's for", "People who like our beer at home", "Bars, restaurants, hotels, golf clubs, venues"],
   ["What you get", "1, 2 or 4 six-packs of cans", "Kegs: 1/6, 1/2 or full barrels"],
   ["How often", "Every month or every other month", "Weekly, every two weeks or monthly"],
-  ["Pricing", `${Math.round(CLUB.discount * 100)}% off one-time prices`, "5% off at 4+ kegs a month, 10% off at 10+"],
+  ["Pricing", `${Math.round(CLUB.discount * 100)}% off one-time prices`, TRADE_TIERS.filter((t) => t.discount).reverse().map((t) => `${Math.round(t.discount * 100)}% off at ${t.minKegsPerMonth}+ kegs a month`).join(", ")],
   ["Choosing beers", "Brewers' mix, or pick every can", "Pick sizes and beers for each delivery"],
-  ["Changes", "Skip, swap or cancel any time", "Change up to two days before each delivery"],
+  ["Changes", "Skip, swap or cancel any time", `Change up to ${TRADE_CUTOFF_DAYS} days before each delivery`],
   ["Delivery", "Ship, local delivery or pickup", "Local delivery or pickup"],
   ["Seasonal releases", "A week before the public", "Guaranteed kegs of every release"],
   ["Extras", "Free pint each month, member nights", "Tap handles, table tents, a spot on our map"],

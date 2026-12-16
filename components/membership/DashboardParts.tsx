@@ -36,7 +36,7 @@ export function ConfirmCancel({ what, detail, onConfirm }: { what: string; detai
     return (
       <div className="px-1">
         <button type="button" className="min-h-11 text-sm font-semibold text-harbor underline underline-offset-4 hover:text-error" onClick={() => setAsking(true)}>
-          Cancel {what.toLowerCase()}
+          Cancel my {what}
         </button>
       </div>
     );

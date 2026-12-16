@@ -42,7 +42,7 @@ export default function HomePage() {
             </div>
             <p className="mt-5 flex items-center gap-2 text-sm text-slate">
               <ClockIcon className="size-4" />
-              Open every day from {SITE.hours[0].open}. Kids welcome until {SITE.familyHoursEnd}.
+              Open every day from {SITE.hours[0].open}, and kids are welcome until {SITE.familyHoursEnd}
             </p>
           </div>
           <HeroScene left={getBeer("low-tide")!} center={seasonal} right={getBeer("sea-oats")!} />
@@ -57,8 +57,8 @@ export default function HomePage() {
               <SixPack beers={[seasonal]} className="w-full" />
             </div>
             <div className="max-w-[540px]">
-              <p className="eyebrow flex items-center gap-2" style={{ color: seasonal.colors.ink }}>
-                <span className="size-2 rounded-full" style={{ background: seasonal.colors.band }} aria-hidden="true" />
+              <p className="eyebrow flex items-start gap-2" style={{ color: seasonal.colors.ink }}>
+                <span className="mt-[0.3em] size-2 shrink-0 rounded-full" style={{ background: seasonal.colors.band }} aria-hidden="true" />
                 {SEASONS[CURRENT_SEASON].label} seasonal · {seasonal.availability}
               </p>
               <h2 id="seasonal-title" className="mt-4 text-[2rem] sm:text-[2.75rem]">
@@ -231,7 +231,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex gap-4">
                   <KidIcon className="mt-0.5 size-5 shrink-0" />
-                  <p>Kids welcome with an adult until {SITE.familyHoursEnd}. High chairs, a kids&apos; menu and a changing table in both restrooms.</p>
+                  <p>Kids welcome with an adult until {SITE.familyHoursEnd} We have high chairs, a kids&apos; menu and a changing table in both restrooms.</p>
                 </li>
                 <li className="flex gap-4">
                   <AccessIcon className="mt-0.5 size-5 shrink-0" />

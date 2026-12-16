@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AddressFields, validateAddress, type AddressErrors } from "@/components/checkout/AddressFields";
 import { SixPack } from "@/components/can/SixPack";
-import { CanPicker, cansList, fillRemaining } from "@/components/shop/CanPicker";
+import { CanPicker, fillRemaining, sampleSix } from "@/components/shop/CanPicker";
 import { Button } from "@/components/ui/Button";
 import { RadioCard } from "@/components/ui/Field";
 import { BoxIcon, StoreIcon, TruckIcon } from "@/components/ui/icons";
@@ -61,7 +61,7 @@ export function ClubPanel({ club }: { club: ClubMembership }) {
               {tier.name}, {freq.label.toLowerCase()} · {club.mix ? "your mix" : "brewers' pick"}
             </p>
             <ul className="mt-4 space-y-1 text-[0.95rem]">
-              {Object.entries(mix)
+              {AVAILABLE_BEERS.map((b) => [b.slug, mix[b.slug] ?? 0] as const)
                 .filter(([, n]) => n > 0)
                 .map(([slug, n]) => (
                   <li key={slug} className="flex justify-between gap-4 border-b border-driftwood/70 py-1.5">
@@ -102,7 +102,7 @@ export function ClubPanel({ club }: { club: ClubMembership }) {
             </div>
           </div>
           <div className="order-1 rounded-xl bg-dune px-[8%] pb-[4%] pt-[6%] md:order-2">
-            <SixPack beers={cansList(AVAILABLE_BEERS, mix).slice(0, 6)} title="Club Box" className="w-full" />
+            <SixPack beers={sampleSix(AVAILABLE_BEERS, mix)} title="Club Box" className="w-full" />
           </div>
         </div>
       </Card>

@@ -1,6 +1,6 @@
 # Design proposal: Myrtle Beach Brewing Co.
 
-This is the plan I worked from before building pages. The can renders in `docs/can-system.png` and the live style guide at `/styleguide` show the result.
+This is the plan I worked from before building pages. The can renders in `docs/can-system.jpg` and the live style guide at `/styleguide` show the result.
 
 ## Palette
 

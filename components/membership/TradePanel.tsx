@@ -9,7 +9,7 @@ import { KEGS } from "@/data/pricing";
 import { formatDate } from "@/lib/dates";
 import { money } from "@/lib/format";
 import { updateTrade, type TradeAccount, type TradeLine } from "@/lib/membership";
-import { cutoffFor, nextTradeDelivery, tradeQuote } from "@/lib/trade";
+import { cutoffFor, mergeLines, nextTradeDelivery, tradeQuote } from "@/lib/trade";
 import { useNow } from "@/lib/store";
 import { Card, CardHeader, ConfirmCancel, Saved } from "./DashboardParts";
 import { TradeLinesEditor, TradeQuoteBox } from "./TradeLinesEditor";
@@ -111,7 +111,7 @@ export function TradePanel({ trade }: { trade: TradeAccount }) {
               <TradeQuoteBox q={tradeQuote(draft, trade.schedule)} scheduleLabel={sched.label} />
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Button onClick={() => { updateTrade({ lines: draft }); setEditing(null); setSaved("Kegs updated."); }}>Save kegs</Button>
+              <Button onClick={() => { updateTrade({ lines: mergeLines(draft) }); setEditing(null); setSaved("Kegs updated."); }}>Save kegs</Button>
               <Button variant="secondary" onClick={() => setEditing(null)}>
                 Cancel
               </Button>

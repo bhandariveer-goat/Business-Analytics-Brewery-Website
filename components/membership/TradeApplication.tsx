@@ -9,7 +9,7 @@ import { CURRENT_SEASONAL, getBeer } from "@/data/beers";
 import { TRADE_BUSINESS_TYPES, TRADE_SCHEDULES, type TradeSchedule } from "@/data/memberships";
 import { KEGS } from "@/data/pricing";
 import { SITE } from "@/data/site";
-import { cutoffFor, firstTradeDelivery, tradeQuote } from "@/lib/trade";
+import { cutoffFor, firstTradeDelivery, mergeLines, tradeQuote } from "@/lib/trade";
 import { formatDate } from "@/lib/dates";
 import { membershipStore, useMembership, type TradeLine } from "@/lib/membership";
 import { uid, useHydrated } from "@/lib/store";
@@ -124,7 +124,7 @@ export function TradeApplication() {
         contact,
         estimate,
         schedule,
-        lines,
+        lines: mergeLines(lines),
         nextDelivery: firstDelivery.toISOString(),
         skipped: [],
         listOnMap,

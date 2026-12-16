@@ -67,7 +67,7 @@ export function Header() {
         <div className="mx-auto flex max-w-[1200px] items-center justify-center gap-2 px-5 py-2 text-center text-[0.82rem] sm:px-8">
           <span className="size-2 shrink-0 rounded-full" style={{ background: CURRENT_SEASONAL.colors.band }} aria-hidden="true" />
           <span>
-            {SEASONS[CURRENT_SEASON].label} seasonal: {CURRENT_SEASONAL.canName.join(" ")} is on tap and in the shop.{" "}
+            {SEASONS[CURRENT_SEASON].label} seasonal: {CURRENT_SEASONAL.canName.join(" ")} is out now.{" "}
             <Link href={`/beers/${CURRENT_SEASONAL.slug}`} className="font-semibold underline underline-offset-2">
               See the beer
             </Link>

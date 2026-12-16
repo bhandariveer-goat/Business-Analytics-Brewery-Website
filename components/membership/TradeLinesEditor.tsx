@@ -61,10 +61,17 @@ export function TradeLinesEditor({ lines, onChange, idPrefix = "tl" }: { lines: 
           </li>
         ))}
       </ul>
+      {new Set(lines.map((l) => `${l.size}:${l.beer}`)).size < lines.length && (
+        <p className="mt-2 text-sm text-slate">Rows with the same size and beer will be combined when you save.</p>
+      )}
       <button
         type="button"
         className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-btn)] border border-dashed border-slate px-4 text-sm font-semibold hover:border-navy hover:bg-shell"
-        onClick={() => onChange([...lines, { id: uid("tl-"), size: "half", beer: AVAILABLE_BEERS[1].slug, qty: 1 }])}
+        onClick={() => {
+          const combos = KEG_ORDER.flatMap((size) => AVAILABLE_BEERS.filter((b) => b.kegs.includes(size)).map((b) => ({ size, beer: b.slug })));
+          const free = combos.find((c) => !lines.some((l) => l.size === c.size && l.beer === c.beer)) ?? combos[0];
+          onChange([...lines, { id: uid("tl-"), ...free, qty: 1 }]);
+        }}
       >
         <PlusIcon className="size-4" /> Add another beer or size
       </button>

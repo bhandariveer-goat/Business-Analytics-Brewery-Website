@@ -129,7 +129,7 @@ export const TRADE_PERKS = [
   "Guaranteed kegs of every seasonal release, set aside before it goes on sale",
   "Free tap handles, table tents and coasters",
   "A listing on our Find Our Beer map, with a link to your place",
-  "A standing order you can change up to two days before each delivery",
+  `A standing order you can change up to ${TRADE_CUTOFF_DAYS} days before each delivery`,
 ];
 
 export const TRADE_FAQ = [

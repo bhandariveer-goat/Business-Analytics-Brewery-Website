@@ -8,9 +8,9 @@ export function SeasonTag({ beer }: { beer: Beer }) {
   }
   const available = isAvailable(beer);
   return (
-    <span className="eyebrow inline-flex items-center gap-1.5" style={{ color: beer.colors.ink }}>
-      <span className="size-2 rounded-full" style={{ background: beer.colors.band }} aria-hidden="true" />
-      {SEASONS[beer.season!].label} seasonal{available ? " · Out now" : ""}
+    <span className="eyebrow inline-flex items-start gap-1.5" style={{ color: beer.colors.ink }}>
+      <span className="mt-[0.3em] size-2 shrink-0 rounded-full" style={{ background: beer.colors.band }} aria-hidden="true" />
+      {SEASONS[beer.season!].label} seasonal{available ? ", out now" : ""}
     </span>
   );
 }

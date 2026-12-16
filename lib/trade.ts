@@ -32,3 +32,14 @@ export function cutoffFor(delivery: Date) {
   c.setHours(17, 0, 0, 0);
   return c;
 }
+
+/** Combine rows with the same size and beer, keeping the first row's id. */
+export function mergeLines(lines: TradeLine[]): TradeLine[] {
+  const out: TradeLine[] = [];
+  for (const l of lines) {
+    const same = out.find((o) => o.size === l.size && o.beer === l.beer);
+    if (same) same.qty += l.qty;
+    else out.push({ ...l });
+  }
+  return out;
+}

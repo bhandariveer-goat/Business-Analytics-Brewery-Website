@@ -11,8 +11,8 @@ export function SeasonRow() {
         const current = season === CURRENT_SEASON;
         return (
           <li key={season} className="relative text-center">
-            <div className={`mx-auto flex aspect-[3/4] w-full max-w-[190px] items-end justify-center rounded-[var(--radius-card)] px-[24%] pb-[8%] pt-[10%] ${current ? "bg-shell ring-1 ring-driftwood" : ""}`}>
-              <Can beer={beer} labelled={false} className={`h-full w-auto ${current ? "" : "opacity-80"}`} />
+            <div className={`mx-auto flex aspect-[3/4] w-full max-w-[190px] items-end justify-center rounded-[var(--radius-card)] pb-[9%] ${current ? "bg-shell ring-1 ring-driftwood" : ""}`}>
+              <Can beer={beer} labelled={false} className={`h-auto w-[62%] ${current ? "" : "opacity-80"}`} />
             </div>
             <p className="eyebrow mt-3" style={{ color: beer.colors.ink }}>
               {SEASONS[season].label}

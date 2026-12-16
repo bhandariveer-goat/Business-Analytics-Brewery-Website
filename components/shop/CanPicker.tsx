@@ -66,3 +66,22 @@ export function fillRemaining(beers: Beer[], value: Record<string, number>, tota
 export function cansList(beers: Beer[], value: Record<string, number>) {
   return beers.flatMap((b) => Array.from({ length: value[b.slug] ?? 0 }, () => b));
 }
+
+/** Six cans that show the variety in a larger mix: one of each beer in turn. */
+export function sampleSix(beers: Beer[], value: Record<string, number>) {
+  const left = { ...value };
+  const out: Beer[] = [];
+  while (out.length < 6) {
+    let took = false;
+    for (const b of beers) {
+      if (out.length >= 6) break;
+      if ((left[b.slug] ?? 0) > 0) {
+        out.push(b);
+        left[b.slug] -= 1;
+        took = true;
+      }
+    }
+    if (!took) break;
+  }
+  return out;
+}
