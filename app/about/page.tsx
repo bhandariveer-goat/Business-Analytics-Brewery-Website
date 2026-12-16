@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Can } from "@/components/can/Can";
 import { Crest } from "@/components/brand/Crest";
-import { Container, PhotoPlaceholder, SectionHeading } from "@/components/ui/layout";
+import { Container, Photo, SectionHeading } from "@/components/ui/layout";
 import { BEERS, SEASONS } from "@/data/beers";
 
 export const metadata: Metadata = {
@@ -30,7 +30,8 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="grid gap-4 self-start">
-            <PhotoPlaceholder label="the founders and head brewer at the brewhouse, mid-brew day" className="aspect-[4/5]" />
+            <Photo src="/images/brewer-zest.jpg" alt="Our brewer pouring citrus zest into the kettle on a brew day" className="aspect-[4/5]" position="66% 50%" caption="Brew day: satsuma zest going into the kettle." priority />
+            <Photo src="/images/farm-satsumas.jpg" alt="Satsumas being picked into a wooden crate" className="aspect-[16/10]" position="40% 50%" />
             <div className="flex items-center gap-5 rounded-[var(--radius-card)] bg-dune p-5">
               <Crest className="size-20 shrink-0" title="" background="#EFE7D6" />
               <p className="text-harbor">
@@ -47,7 +48,7 @@ export default function AboutPage() {
             id="farms-title"
             eyebrow="Farm partners"
             title="Who grows what"
-            lead="Every beer names the farm that grew its fruit or grain. Partner farms are being signed now; the names below are placeholders until contracts are final."
+            lead="Every beer names the farm that grew its fruit or grain. Here is who grows what, and where."
           />
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {BEERS.map((b) => (

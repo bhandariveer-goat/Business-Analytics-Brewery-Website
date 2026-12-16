@@ -4,7 +4,7 @@ import { TradeApplication } from "@/components/membership/TradeApplication";
 import { ButtonLink } from "@/components/ui/Button";
 import { Faq } from "@/components/ui/Faq";
 import { CheckIcon } from "@/components/ui/icons";
-import { Container, PhotoPlaceholder, SectionHeading } from "@/components/ui/layout";
+import { Container, Photo, SectionHeading } from "@/components/ui/layout";
 import { AVAILABLE_BEERS, BEERS, getBeer } from "@/data/beers";
 import { TRADE_CUTOFF_DAYS, TRADE_FAQ, TRADE_PERKS } from "@/data/memberships";
 import { KEGS, KEG_ORDER, TRADE_TIERS } from "@/data/pricing";
@@ -44,7 +44,7 @@ export default function WholesalePage() {
               </ButtonLink>
             </div>
           </div>
-          <PhotoPlaceholder label="bartender pulling a pint of Low Tide from a tap handle with the crest on it" className="aspect-[4/3]" />
+          <Photo src="/images/brewer-zest.jpg" alt="A brewer adding fresh citrus zest to a steel brew kettle" className="aspect-[4/3]" position="60% 50%" caption="Every keg is brewed and filled here in Myrtle Beach." priority />
         </Container>
       </section>
 

@@ -4,6 +4,7 @@ import { CanDefs } from "@/components/can/CanDefs";
 import { AgeGate } from "@/components/site/AgeGate";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
+import { RevealOnScroll } from "@/components/site/Reveal";
 import "./globals.css";
 
 const serif = Young_Serif({
@@ -32,7 +33,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} antialiased`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="min-h-dvh flex flex-col bg-sand text-navy">
         <CanDefs />
         <a
@@ -47,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <AgeGate />
+        <RevealOnScroll />
       </body>
     </html>
   );

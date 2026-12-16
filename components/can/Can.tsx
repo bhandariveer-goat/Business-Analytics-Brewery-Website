@@ -12,7 +12,6 @@ import { CAN_H, CAN_OUTLINE, CAN_W, DEF, LABEL_BOTTOM, LABEL_TOP } from "./geome
 const LABEL = "#FBF8F1";
 const NAVY = "#13294B";
 const SLATE = "#5B6880";
-const METAL = "#C7CCD2";
 
 function nameFontSize(lines: string[]) {
   const longest = Math.max(...lines.map((l) => l.length));
@@ -24,7 +23,20 @@ function styleLine(beer: Beer) {
 }
 
 /** The can drawing as an SVG group in a 120 x 224 box, for use inside other SVGs. */
-export function CanArt({ beer, shadow = true }: { beer: Beer; shadow?: boolean }) {
+/** Deterministic condensation beads, so server and browser draw the same drops. */
+function drops(seed: number) {
+  let x = seed * 9301 + 49297;
+  const rand = () => {
+    x = (x * 9301 + 49297) % 233280;
+    return x / 233280;
+  };
+  return Array.from({ length: 46 }, () => {
+    const r = 0.5 + rand() * 1.5;
+    return { cx: 8 + rand() * 104, cy: 30 + rand() * 170, rx: r * 0.85, ry: r, o: 0.35 + rand() * 0.5 };
+  });
+}
+
+export function CanArt({ beer, shadow = true, cold = false }: { beer: Beer; shadow?: boolean; cold?: boolean }) {
   const lines = beer.canName;
   const size = nameFontSize(lines);
   const nameY = lines.length === 1 ? 97 : 88;
@@ -35,10 +47,15 @@ export function CanArt({ beer, shadow = true }: { beer: Beer; shadow?: boolean }
 
   return (
     <g>
-      {shadow && <ellipse cx="60" cy="219" rx="62" ry="6" fill={`url(#${DEF.shadow})`} />}
+      {shadow && (
+        <>
+          <ellipse cx="60" cy="219.5" rx="70" ry="7" fill={`url(#${DEF.shadow})`} />
+          <ellipse cx="60" cy="218.6" rx="47" ry="2.6" fill="#06111f" opacity="0.38" />
+        </>
+      )}
 
       {/* Aluminum body (shows at the neck and base) */}
-      <path d={CAN_OUTLINE} fill={METAL} />
+      <path d={CAN_OUTLINE} fill={`url(#${DEF.metal})`} />
 
       <g clipPath={`url(#${DEF.clip})`}>
         {/* Matte label stock */}
@@ -128,19 +145,41 @@ export function CanArt({ beer, shadow = true }: { beer: Beer; shadow?: boolean }
         </text>
       </g>
 
-      {/* Cylinder shading over label and metal */}
-      <path d={CAN_OUTLINE} fill={`url(#${DEF.shade})`} />
-      {/* Base rim */}
-      <path d="M10 214.5 Q60 221 110 214.5" fill="none" stroke="#8d949c" strokeWidth="0.8" opacity="0.8" />
-      {/* Neck seam */}
-      <path d="M3.4 25 Q60 27.2 116.6 25" fill="none" stroke="#0b1a30" strokeOpacity="0.12" strokeWidth="0.6" />
+      {/* Condensation on a cold can */}
+      {cold && (
+        <g clipPath={`url(#${DEF.clip})`}>
+          {drops(beer.slug.length + beer.abv * 10).map((d, i) => (
+            <ellipse key={i} cx={d.cx} cy={d.cy} rx={d.rx} ry={d.ry} fill={`url(#${DEF.drop})`} opacity={d.o} />
+          ))}
+          <rect x="0" y="25" width="120" height="178" fill="#ffffff" opacity="0.05" />
+        </g>
+      )}
 
-      {/* Lid */}
-      <ellipse cx="60" cy="9" rx="48" ry="5.2" fill={`url(#${DEF.lid})`} />
-      <ellipse cx="60" cy="9" rx="48" ry="5.2" fill="none" stroke="#8d949c" strokeWidth="0.9" />
-      <ellipse cx="60" cy="9.4" rx="41" ry="3.7" fill="none" stroke="#9aa1a9" strokeWidth="0.7" />
-      <path d="M52 8.6 C52 6.6 68 6.6 68 8.6 C68 10.8 52 10.8 52 8.6 Z" fill="#d5d9dd" stroke="#8d949c" strokeWidth="0.6" />
-      <circle cx="60" cy="8.6" r="0.9" fill="#8d949c" />
+      {/* Cylinder light falloff, shoulder and base roll-off, studio highlight */}
+      <path d={CAN_OUTLINE} fill={`url(#${DEF.shade})`} />
+      <path d={CAN_OUTLINE} fill={`url(#${DEF.vshade})`} />
+      <path d={CAN_OUTLINE} fill={`url(#${DEF.spec})`} />
+
+      {/* Label edges where print meets bare metal */}
+      <path d="M3.2 25.2 Q60 27.6 116.8 25.2" fill="none" stroke="#06111f" strokeOpacity="0.22" strokeWidth="0.5" />
+      <path d="M3.2 202.8 Q60 205.4 116.8 202.8" fill="none" stroke="#06111f" strokeOpacity="0.22" strokeWidth="0.5" />
+      {/* Necked-in base: a bright rolled edge and a dark dome lip */}
+      <path d="M10 214.5 Q60 221.4 110 214.5" fill="none" stroke="#f2f5f8" strokeWidth="0.9" opacity="0.7" />
+      <path d="M12.2 217.2 Q60 223.6 107.8 217.2" fill="none" stroke="#4b525c" strokeWidth="0.9" opacity="0.65" />
+
+      {/* Lid: rolled chime, countersink, center panel, stay-on tab */}
+      <ellipse cx="60" cy="9.2" rx="48.4" ry="5.5" fill="#7d858f" />
+      <ellipse cx="60" cy="8.8" rx="48" ry="5.2" fill={`url(#${DEF.lid})`} />
+      <path d="M12.4 8.4 A47.6 4.7 0 0 1 107.6 8.4" fill="none" stroke="#ffffff" strokeWidth="0.7" opacity="0.85" />
+      <ellipse cx="60" cy="9.3" rx="43.2" ry="4.1" fill="#8a929c" />
+      <ellipse cx="60" cy="9.5" rx="42" ry="3.85" fill={`url(#${DEF.lidInner})`} />
+      <ellipse cx="60" cy="9.6" rx="40.5" ry="3.55" fill="none" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="0.4" />
+      {/* Drink opening score */}
+      <path d="M62.5 7.1 C66 6.6 74 6.7 76.5 7.6 C77.6 8.1 76.8 8.9 74.5 9 C70 9.2 64.5 9 62.6 8.5 Z" fill="none" stroke="#8a929c" strokeWidth="0.45" />
+      {/* Tab */}
+      <path d="M47.6 9.2 C47.2 7.4 50 6.7 55 6.8 L60.8 7 C62.6 7.1 62.9 7.6 62.8 8.6 C62.7 9.8 62 10.3 60.4 10.4 L54.6 10.6 C49.6 10.8 47.9 10.5 47.6 9.2 Z" fill="#d9dee3" stroke="#7d858f" strokeWidth="0.45" />
+      <path d="M50 8.8 C50 8 51.6 7.6 54 7.7 L56.2 7.8 C57.2 7.9 57.2 9.5 56.2 9.6 L54 9.7 C51.6 9.8 50 9.6 50 8.8 Z" fill="#9aa2ab" />
+      <ellipse cx="60.2" cy="8.7" rx="1.2" ry="0.75" fill="#aab1b9" stroke="#6f7782" strokeWidth="0.35" />
     </g>
   );
 }
@@ -151,19 +190,21 @@ type CanProps = {
   /** Set false when the can is purely decorative next to a visible name. */
   labelled?: boolean;
   shadow?: boolean;
+  /** Draw condensation beads, for hero shots. */
+  cold?: boolean;
 };
 
 /** A single can, scaled to the width of its container. */
-export function Can({ beer, className, labelled = true, shadow = true }: CanProps) {
+export function Can({ beer, className, labelled = true, shadow = true, cold = false }: CanProps) {
   return (
     <svg
-      viewBox={`-4 0 ${CAN_W + 8} ${CAN_H}`}
+      viewBox={`-10 0 ${CAN_W + 20} ${CAN_H + 4}`}
       className={className}
       role={labelled ? "img" : undefined}
       aria-label={labelled ? `Can of ${beer.name}, ${beer.style}, ${beer.abv.toFixed(1)}% ABV` : undefined}
       aria-hidden={labelled ? undefined : true}
     >
-      <CanArt beer={beer} shadow={shadow} />
+      <CanArt beer={beer} shadow={shadow} cold={cold} />
     </svg>
   );
 }

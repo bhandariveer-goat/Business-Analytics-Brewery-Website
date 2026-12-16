@@ -5,7 +5,8 @@ import { KegOrder } from "@/components/shop/KegOrder";
 import { SixPackProduct } from "@/components/shop/SixPackProduct";
 import { LegalNote } from "@/components/site/LegalNote";
 import { ButtonLink } from "@/components/ui/Button";
-import { Container, PhotoPlaceholder, SectionHeading } from "@/components/ui/layout";
+import { Container, SectionHeading } from "@/components/ui/layout";
+import { ShippingBox } from "@/components/can/ShippingBox";
 import { BoxIcon, StoreIcon, TruckIcon } from "@/components/ui/icons";
 import { AVAILABLE_BEERS, getBeer } from "@/data/beers";
 import { CLUB_PACK_PRICE, PRICES, SHIPPING_RATES } from "@/data/pricing";
@@ -146,7 +147,9 @@ export default function ShopPage() {
 
       <section id="packaging" aria-labelledby="pack-title" className="scroll-mt-28 border-t border-driftwood py-16 lg:py-24">
         <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <PhotoPlaceholder label="open shipping box: kraft cardboard with the crest printed on the lid, six cans sitting in a molded pulp tray" className="aspect-[4/3]" />
+          <div data-reveal className="rounded-[22px] bg-dune p-6 sm:p-10">
+            <ShippingBox beers={AVAILABLE_BEERS} className="w-full" />
+          </div>
           <div>
             <SectionHeading id="pack-title" eyebrow="Packaging" title="How your beer travels" />
             <div className="prose-body mt-6 text-[1.05rem] text-harbor">

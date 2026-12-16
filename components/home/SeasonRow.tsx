@@ -6,13 +6,13 @@ import { CURRENT_SEASON, SEASONS, SEASON_ORDER, SEASONAL_BEERS } from "@/data/be
 export function SeasonRow() {
   return (
     <ol className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4">
-      {SEASON_ORDER.map((season) => {
+      {SEASON_ORDER.map((season, i) => {
         const beer = SEASONAL_BEERS.find((b) => b.season === season)!;
         const current = season === CURRENT_SEASON;
         return (
-          <li key={season} className="relative text-center">
+          <li key={season} data-reveal className="group relative text-center" style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
             <div className={`mx-auto flex aspect-[3/4] w-full max-w-[190px] items-end justify-center rounded-[var(--radius-card)] pb-[9%] ${current ? "bg-shell ring-1 ring-driftwood" : ""}`}>
-              <Can beer={beer} labelled={false} className={`h-auto w-[62%] ${current ? "" : "opacity-80"}`} />
+              <Can beer={beer} labelled={false} className={`can-hover h-auto w-[62%] ${current ? "" : "opacity-80"}`} />
             </div>
             <p className="eyebrow mt-3" style={{ color: beer.colors.ink }}>
               {SEASONS[season].label}

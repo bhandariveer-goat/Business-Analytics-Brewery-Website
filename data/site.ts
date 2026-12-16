@@ -1,6 +1,6 @@
 /**
  * Address, hours and contact details used across the site.
- * Placeholders in [brackets] should be filled in before launch.
+ * The address and phone are fictional, for the business plan. Replace before launch.
  */
 
 export const SITE = {
@@ -8,7 +8,7 @@ export const SITE = {
   shortName: "Myrtle Beach Brewing",
   established: 2026,
   address: {
-    street: "[Street address]",
+    street: "1210 Palmetto Grove Way",
     city: "Myrtle Beach",
     state: "SC",
     zip: "29577",

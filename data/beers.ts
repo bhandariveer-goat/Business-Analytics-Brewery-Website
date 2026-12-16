@@ -5,9 +5,10 @@
  * six-pack carrier, the beer grid, the detail page and the shop all read from
  * here, so you only change it once.
  *
- * Farm names are placeholders ("[Farm Name]") until partner farms sign on.
- * Replace `farm.name` and `farm.location` on each beer when you have them.
- * Seasonal beers use the farm name in their full name, so update `name` too.
+ * Farm names are fictional stand-ins for the business plan. To use a real
+ * partner, change `farm.name` and `farm.location` on that beer. Seasonal beers
+ * carry the farm name in their full name, so update `name` too.
+ * Real candidate farms are listed in docs/farm-partners.md.
  */
 
 export type Season = "winter" | "spring" | "summer" | "fall";
@@ -97,9 +98,9 @@ export const BEERS: Beer[] = [
       "It spends four weeks cold in the tank before we can it. That long rest is where the clean, cracker-like taste comes from. Good after 18 holes, a long drive down Highway 17, or a day on the sand.",
     ],
     farm: {
-      name: "[Farm Name]",
+      name: "Tidewater Bend Farm",
       crop: "Carolina Gold rice",
-      location: "[Town], South Carolina",
+      location: "Georgetown County, South Carolina",
     },
     pairings: ["Fried flounder basket", "Shrimp tacos", "Boiled peanuts"],
     styleNote: {
@@ -125,9 +126,9 @@ export const BEERS: Beer[] = [
       "It's named for the tall grass that holds our dunes together. Sea oats are protected by state law, so please admire them from the boardwalk and enjoy these instead.",
     ],
     farm: {
-      name: "[Farm Name]",
+      name: "Long Furrow Grain",
       crop: "Oats and wheat",
-      location: "[Town], South Carolina",
+      location: "Marion County, South Carolina",
     },
     pairings: [
       "Pimento cheese burger",
@@ -157,9 +158,9 @@ export const BEERS: Beer[] = [
       "It's the one we'd pour with anything that came off the smoker.",
     ],
     farm: {
-      name: "[Farm Name]",
+      name: "Saltmarsh Apiary",
       crop: "Wildflower honey",
-      location: "[Town], South Carolina",
+      location: "Horry County, South Carolina",
     },
     pairings: ["Smoked pulled pork", "Brisket plate", "Grilled sausage and peppers"],
     styleNote: {
@@ -185,9 +186,9 @@ export const BEERS: Beer[] = [
       "It's still a beer, made from malt, hops and yeast, so at the taproom we serve it to guests 21 and up.",
     ],
     farm: {
-      name: "[Farm Name]",
+      name: "Two Pines Malt Farm",
       crop: "Malting barley",
-      location: "[Town], South Carolina",
+      location: "Dillon County, South Carolina",
     },
     pairings: ["Grilled shrimp salad", "Fish tacos", "Hush puppies"],
     styleNote: {
@@ -200,7 +201,7 @@ export const BEERS: Beer[] = [
   },
   {
     slug: "satsuma-wit",
-    name: "[Farm Name] Satsuma Wit",
+    name: "Hollins Point Satsuma Wit",
     canName: ["Satsuma", "Wit"],
     style: "Belgian-Style Witbier with Satsumas",
     canStyle: "Citrus Witbier",
@@ -214,9 +215,9 @@ export const BEERS: Beer[] = [
       "We zest and juice them, add them at the end of the boil with coriander, and ferment with a Belgian wit yeast. It pours pale and hazy and smells like peeling an orange.",
     ],
     farm: {
-      name: "[Farm Name]",
+      name: "Hollins Point Citrus",
       crop: "Satsuma mandarins",
-      location: "[Town], South Carolina coast",
+      location: "Charleston County, South Carolina",
     },
     pairings: ["Oysters from the roast", "Citrus shrimp salad", "Goat cheese and honey flatbread"],
     styleNote: {
@@ -229,7 +230,7 @@ export const BEERS: Beer[] = [
   },
   {
     slug: "strawberry-wheat",
-    name: "[Farm Name] Strawberry Wheat",
+    name: "Red Clay Strawberry Wheat",
     canName: ["Strawberry", "Wheat"],
     style: "American Wheat Ale with Strawberries",
     canStyle: "Fruited Wheat",
@@ -243,9 +244,9 @@ export const BEERS: Beer[] = [
       "It's pink, it smells like a pick-your-own field, and it finishes dry, so it never tastes like candy.",
     ],
     farm: {
-      name: "[Farm Name]",
+      name: "Red Clay Berry Farm",
       crop: "Strawberries",
-      location: "[Town], South Carolina",
+      location: "Conway, South Carolina",
     },
     pairings: ["Spinach salad with pecans", "Chicken salad sandwich", "Strawberry shortcake"],
     styleNote: {
@@ -258,7 +259,7 @@ export const BEERS: Beer[] = [
   },
   {
     slug: "watermelon-gose",
-    name: "[Farm Name] Watermelon Gose",
+    name: "Cypress Row Watermelon Gose",
     canName: ["Watermelon", "Gose"],
     style: "Gose with Watermelon and Sea Salt",
     canStyle: "Watermelon Gose",
@@ -272,9 +273,9 @@ export const BEERS: Beer[] = [
       "The salt makes the melon taste sweeter, the same trick as salting a slice at a cookout.",
     ],
     farm: {
-      name: "[Farm Name]",
+      name: "Cypress Row Melons",
       crop: "Watermelons",
-      location: "[Town], South Carolina",
+      location: "Hampton County, South Carolina",
     },
     pairings: ["Grilled fish tacos", "Watermelon and feta salad", "Fried green tomatoes"],
     styleNote: {
@@ -287,7 +288,7 @@ export const BEERS: Beer[] = [
   },
   {
     slug: "apple-saison",
-    name: "[Farm Name] Apple Saison",
+    name: "Ridgeview Apple Saison",
     canName: ["Apple", "Saison"],
     style: "Farmhouse Saison with Upstate Apples",
     canStyle: "Apple Saison",
@@ -301,9 +302,9 @@ export const BEERS: Beer[] = [
       "It's dry and bright, closer to a good cider than a pumpkin beer.",
     ],
     farm: {
-      name: "[Farm Name]",
+      name: "Ridgeview Orchard",
       crop: "Apples",
-      location: "[Town], Upstate South Carolina",
+      location: "Oconee County, South Carolina",
     },
     pairings: ["Pork chop with apple butter", "Sharp cheddar board", "Sweet potato fries"],
     styleNote: {

@@ -30,6 +30,8 @@
   --radius-btn: 10px;
 
   --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -111,16 +113,6 @@
     text-transform: uppercase;
   }
 
-  /* Neutral block standing in for a real photo. */
-  .photo-placeholder {
-    background-color: var(--color-dune);
-    background-image: repeating-linear-gradient(
-      -45deg,
-      transparent 0 14px,
-      rgb(19 41 75 / 0.045) 14px 15px
-    );
-  }
-
   .field {
     width: 100%;
     border-radius: 10px;
@@ -159,7 +151,87 @@
   }
 }
 
+/* ---------------------------------------------------------------- motion */
+
+.showcase-can {
+  transition:
+    transform 900ms var(--ease-spring),
+    opacity 600ms var(--ease-out-expo),
+    filter 600ms var(--ease-out-expo);
+  will-change: transform;
+}
+
+.showcase-glow {
+  background-color: var(--accent);
+  opacity: 0.3;
+  filter: blur(56px);
+  transition: background-color 900ms var(--ease-out-expo);
+}
+
+.showcase-word {
+  animation: word-rise 760ms var(--ease-out-expo) backwards;
+}
+
+.showcase-rise {
+  animation: soft-rise 620ms var(--ease-spring) backwards;
+}
+
+.showcase-progress {
+  width: 0;
+  animation-name: progress-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes word-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes progress-fill {
+  to {
+    width: 100%;
+  }
+}
+
+/* Scroll reveals: hidden only once JavaScript is running, so nothing is lost without it. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms var(--ease-out-expo),
+    transform 800ms var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cans lift a little on hover anywhere they're a link target */
+.can-hover {
+  transition: transform 520ms var(--ease-spring);
+}
+
+.group:hover .can-hover {
+  transform: translateY(-8px) rotate(-1.5deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {

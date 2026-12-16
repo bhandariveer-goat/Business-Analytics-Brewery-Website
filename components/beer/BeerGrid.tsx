@@ -41,8 +41,8 @@ export function BeerGrid({ beers }: { beers: Beer[] }) {
         Showing {shown.length} beers
       </p>
       <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
-        {shown.map((beer) => (
-          <BeerCard key={beer.slug} beer={beer} headingLevel="h2" />
+        {shown.map((beer, i) => (
+          <BeerCard key={beer.slug} beer={beer} headingLevel="h2" index={i} />
         ))}
       </div>
     </div>

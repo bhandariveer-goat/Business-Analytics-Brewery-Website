@@ -149,7 +149,7 @@ export default function MembershipsPage() {
             </table>
           </div>
           <p className="mt-4 text-sm text-slate">
-            Picking up at the garden? Members still save {money(PRICES.sixPack - CLUB_PACK_PRICE)} on every six-pack. Prices are placeholders for the business plan.
+            Picking up at the garden? Members still save {money(PRICES.sixPack - CLUB_PACK_PRICE)} on every six-pack.
           </p>
         </Container>
       </section>

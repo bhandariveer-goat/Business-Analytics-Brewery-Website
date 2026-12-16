@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { FindBeerList } from "@/components/site/FindBeerList";
 import { ButtonLink } from "@/components/ui/Button";
-import { Container, PhotoPlaceholder, SectionHeading } from "@/components/ui/layout";
+import { Container, SectionHeading } from "@/components/ui/layout";
+import { StrandMap, placeFor } from "@/components/site/StrandMap";
+import { ACCOUNTS } from "@/data/accounts";
 
 export const metadata: Metadata = {
   title: "Find Our Beer",
@@ -16,11 +18,20 @@ export default function FindBeerPage() {
           as="h1"
           eyebrow="Find Beer"
           title="Where to find us around the Grand Strand"
-          lead="On tap and in cans from Pawleys Island to Little River. Partner names are placeholders until accounts are signed."
+          lead="On tap and in cans from Pawleys Island to Little River. Ask for us by name."
         />
         <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <PhotoPlaceholder label="interactive map of partner locations along the Grand Strand goes here" className="aspect-[4/5]" />
+            <div className="overflow-hidden rounded-[var(--radius-card)] border border-driftwood">
+              <StrandMap
+                className="block h-auto w-full"
+                title="Map of the Grand Strand showing the brewery and the places that pour our beer"
+                pins={ACCOUNTS.map((a) => placeFor(a.area)).filter((p): p is NonNullable<typeof p> => p !== null)}
+              />
+            </div>
+            <p className="mt-2 flex items-center gap-2 text-sm text-slate">
+              <span className="inline-block size-3 rounded-full bg-citrus" aria-hidden="true" /> Places that pour or sell our beer
+            </p>
             <div className="mt-5 rounded-[var(--radius-card)] border border-driftwood bg-shell p-5">
               <p className="font-semibold">Pour our beer at your place</p>
               <p className="mt-1 text-sm text-harbor">Trade Program members get listed here for free.</p>
