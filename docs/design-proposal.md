@@ -1,4 +1,4 @@
-# Design proposal: Myrtle Beach Brewing Co.
+# Design proposal: Same Table Brewing Co.
 
 This is the plan I worked from before building pages. The can renders in `docs/can-system.jpg` and the live style guide at `/styleguide` show the result.
 
@@ -37,7 +37,7 @@ Scale (mobile / desktop): display 40/64, h1 34/52, h2 28/40, h3 21/26, body 16/1
 
 ## Logo
 
-A round crest drawn in SVG: a palmetto tree over three wave lines, inside a double ring. The ring reads "Myrtle Beach Brewing Co." across the top and "Est. 2026 · Myrtle Beach, SC" across the bottom. There's a compact version (tree, waves, "Est. 2026") for small sizes like the top of a can, where ring text would be too small to read.
+A round crest drawn in SVG: a palmetto tree over three wave lines, inside a double ring. The ring reads "Same Table Brewing Co." across the top and "Est. 2026 · Myrtle Beach, SC" across the bottom. There's a compact version (tree, waves, "Est. 2026") for small sizes like the top of a can, where ring text would be too small to read.
 
 ## Can label system
 

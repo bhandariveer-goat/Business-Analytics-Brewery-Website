@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default function ShopPage() {
-  const mixPreview = ["satsuma-wit", "low-tide", "sea-oats", "front-porch", "clear-day", "satsuma-wit"].map((s) => getBeer(s)!);
+  const mixPreview = ["pear-persimmon", "low-tide", "freezing-winter-mint", "sea-oats", "front-porch", "pear-persimmon"].map((s) => getBeer(s)!);
 
   return (
     <>

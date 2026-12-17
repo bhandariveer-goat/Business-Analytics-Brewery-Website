@@ -189,6 +189,129 @@ function Sun({ main, second }: IlloProps) {
   );
 }
 
+function Pear({ main, second }: IlloProps) {
+  return (
+    <g>
+      <path
+        d="M20 12.5 C17.6 12.5 16.6 14.6 16.4 17 C16.2 19.6 12 21.4 11.6 26 C11.2 30.4 15 33.6 20 33.6 C25 33.6 28.8 30.4 28.4 26 C28 21.4 23.8 19.6 23.6 17 C23.4 14.6 22.4 12.5 20 12.5 Z"
+        fill={main}
+      />
+      <path d="M14.6 25 C14.8 23 15.8 21.8 17.2 21.2" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+      <path d="M20 12.8 C20 10.4 20.6 8.6 21.8 7.2" stroke={NAVY} strokeWidth="1.2" fill="none" strokeLinecap="round" />
+      <path d="M21 9.6 C23.2 6.6 27.2 6.4 29 7.8 C27 10.6 23.6 11.2 21 9.6 Z" fill={second} />
+    </g>
+  );
+}
+
+function Mint({ main, second }: IlloProps) {
+  const leaf = (angle: number, len: number, color: string) => (
+    <g key={angle} transform={`translate(20 31) rotate(${angle})`}>
+      <path d={`M0 0 C${len * 0.35} -4.5 ${len * 0.75} -4.5 ${len} 0 C${len * 0.75} 4.5 ${len * 0.35} 4.5 0 0 Z`} fill={color} />
+      <path d={`M1.5 0 L${len - 2} 0`} stroke={CREAM} strokeOpacity="0.55" strokeWidth="0.6" />
+    </g>
+  );
+  return (
+    <g>
+      <path d="M20 33 L20 9" stroke={second} strokeWidth="1.3" strokeLinecap="round" />
+      {leaf(-150, 11, main)}
+      {leaf(-30, 11, main)}
+      {leaf(-125, 10, second)}
+      {leaf(-55, 10, second)}
+      {leaf(-90, 12, main)}
+    </g>
+  );
+}
+
+function Berries({ main, second }: IlloProps) {
+  const dots = [
+    [14, 24, 4.2],
+    [21.5, 25.5, 4.6],
+    [17.5, 30.5, 3.8],
+    [25.5, 31, 3.4],
+  ] as const;
+  return (
+    <g>
+      <path d="M20 21 C19 16 16 13 12.5 11.5" stroke={second} strokeWidth="1.1" fill="none" strokeLinecap="round" />
+      <path d="M20 21 C22 16.5 25 14 28.5 13" stroke={second} strokeWidth="1.1" fill="none" strokeLinecap="round" />
+      {dots.map(([x, y, r]) => (
+        <g key={`${x}-${y}`}>
+          <circle cx={x} cy={y} r={r} fill={main} />
+          <circle cx={x - r * 0.35} cy={y - r * 0.35} r={r * 0.22} fill="#fff" opacity="0.4" />
+        </g>
+      ))}
+      {/* Blossom */}
+      {[0, 72, 144, 216, 288].map((a) => (
+        <ellipse key={a} cx="28.5" cy="10" rx="1.6" ry="2.8" transform={`rotate(${a} 28.5 13) translate(0 0)`} fill={CREAM} />
+      ))}
+      <circle cx="28.5" cy="13" r="1.3" fill="#E0A93A" />
+    </g>
+  );
+}
+
+function Peach({ main, second }: IlloProps) {
+  return (
+    <g>
+      <path d="M20 14 C13 12 8.8 17.5 9.8 23.5 C10.8 29.5 15 33 20 33 C25 33 29.2 29.5 30.2 23.5 C31.2 17.5 27 12 20 14 Z" fill={main} />
+      <path d="M20 14.5 C18.2 19 18.2 26 20.2 32.5" stroke="#000" strokeOpacity="0.14" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+      <path d="M13.2 21 C13.6 18.6 15 17 16.8 16.4" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+      <path d="M20 14.2 C20.2 11.8 21 10 22.2 8.8" stroke={NAVY} strokeWidth="1.2" fill="none" strokeLinecap="round" />
+      <path d="M21.4 11 C23.8 7.6 28.4 7.4 30.4 9 C28.2 12.2 24.2 12.8 21.4 11 Z" fill={second} />
+    </g>
+  );
+}
+
+function Fig({ main, second }: IlloProps) {
+  return (
+    <g>
+      <path
+        d="M20 10.5 C18.4 10.5 17.8 13 17 15.6 C15.6 19.6 10.8 21.6 10.8 26.6 C10.8 31 15 33.8 20 33.8 C25 33.8 29.2 31 29.2 26.6 C29.2 21.6 24.4 19.6 23 15.6 C22.2 13 21.6 10.5 20 10.5 Z"
+        fill={main}
+      />
+      {/* A cut showing the seeds */}
+      <ellipse cx="20" cy="27" rx="5.2" ry="4.2" fill="#E8909A" />
+      <ellipse cx="20" cy="27" rx="5.2" ry="4.2" fill="none" stroke={CREAM} strokeWidth="0.9" />
+      {[
+        [18, 26],
+        [20.5, 25.3],
+        [22.2, 27.2],
+        [19.2, 28.6],
+        [21.4, 29.2],
+        [17.4, 28],
+      ].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="0.55" fill={NAVY} opacity="0.7" />
+      ))}
+      <path d="M20 10.8 L20 8" stroke={NAVY} strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M20.6 9.4 C22.6 6 27 5.6 29 7.2 C27 10.2 23.2 10.8 20.6 9.4 Z" fill={second} />
+    </g>
+  );
+}
+
+function Grapes({ main, second }: IlloProps) {
+  const grapes = [
+    [14.5, 17.5],
+    [20, 17.5],
+    [25.5, 17.5],
+    [17.2, 22.5],
+    [22.8, 22.5],
+    [14.5, 27.2],
+    [20, 27.5],
+    [25.5, 27.2],
+    [20, 32.2],
+  ] as const;
+  return (
+    <g>
+      <path d="M20 13.5 C20 11 20.6 9.4 21.8 8" stroke={NAVY} strokeWidth="1.2" fill="none" strokeLinecap="round" />
+      <path d="M21 10.4 C23.4 7.2 28 7 30 8.6 C27.8 11.6 23.8 12.2 21 10.4 Z" fill={second} />
+      {grapes.map(([x, y]) => (
+        <g key={`${x}-${y}`}>
+          <circle cx={x} cy={y} r="3.1" fill={main} />
+          <circle cx={x - 1} cy={y - 1} r="0.7" fill="#fff" opacity="0.4" />
+        </g>
+      ))}
+    </g>
+  );
+}
+
 const MAP: Record<Illustration, (p: IlloProps) => React.ReactElement> = {
   satsuma: Satsuma,
   strawberry: Strawberry,
@@ -198,6 +321,12 @@ const MAP: Record<Illustration, (p: IlloProps) => React.ReactElement> = {
   seaOats: SeaOats,
   sunset: Sunset,
   sun: Sun,
+  pear: Pear,
+  mint: Mint,
+  berries: Berries,
+  peach: Peach,
+  fig: Fig,
+  grapes: Grapes,
 };
 
 export function BeerIllustration({ kind, main, second }: { kind: Illustration; main: string; second: string }) {

@@ -1,5 +1,6 @@
 /**
- * Food menu preview for the Visit page. Prices are placeholders.
+ * Food menu preview for the Visit page: the sample fall evening menu from the business plan.
+ * The menu rotates with the seasons. Beer is on a separate menu.
  */
 
 export interface MenuItem {
@@ -13,55 +14,35 @@ export interface MenuItem {
 
 export const MENU: { section: string; note?: string; items: MenuItem[] }[] = [
   {
-    section: "To share",
+    section: "Small bites",
     items: [
-      {
-        name: "Boiled peanuts",
-        description: "Cajun or plain, a big paper boat of them.",
-        price: 6,
-        pairsWith: "Low Tide",
-      },
-      {
-        name: "Pimento cheese and crackers",
-        description: "Sharp cheddar, roasted peppers, house-made benne seed crackers.",
-        price: 9,
-      },
-      {
-        name: "Hush puppies",
-        description: "Stone-ground cornmeal with honey butter.",
-        price: 8,
-        source: "Cornmeal from Long Furrow Grain",
-      },
+      { name: "Carolina crab cakes", description: "Lump blue crab, remoulade, lemon.", price: 15, pairsWith: "Watermelon Blueberry" },
+      { name: "Classic hush puppies", description: "Stone-ground cornmeal with honey butter.", price: 10, pairsWith: "Low Tide" },
+      { name: "Pigs in a blanket", description: "Smoked sausage in buttermilk biscuit dough, grainy mustard.", price: 14, pairsWith: "Front Porch" },
     ],
   },
   {
-    section: "Plates",
+    section: "Lunch and dinner",
     items: [
-      {
-        name: "Shrimp tacos",
-        description: "Local shrimp, cabbage slaw, lime crema, corn tortillas.",
-        price: 16,
-        source: "Shrimp off the boats at Murrells Inlet",
-        pairsWith: "Low Tide",
-      },
-      {
-        name: "Smoked pulled pork plate",
-        description: "Mustard-vinegar sauce, two sides, cornbread.",
-        price: 18,
-        pairsWith: "Front Porch",
-      },
-      {
-        name: "Garden grain bowl",
-        description: "Carolina Gold rice, roasted vegetables from the week's farm box, herb dressing.",
-        price: 15,
-        source: "Vegetables from this week's farm box",
-      },
-      {
-        name: "Pimento cheese burger",
-        description: "Two smashed patties, fried green tomato, brioche bun, fries.",
-        price: 17,
-        pairsWith: "Sea Oats",
-      },
+      { name: "Southern shrimp and grits", description: "Local shrimp, stone-ground grits, tasso gravy.", price: 25, source: "Shrimp off the boats at Murrells Inlet", pairsWith: "Misty Muscadine" },
+      { name: "Pulled pork sandwich", description: "Slow-smoked pork with a spiced apple glaze, slaw, brioche bun.", price: 18, pairsWith: "Fig Jam Nectar" },
+      { name: "Mustard-glazed Atlantic salmon", description: "With braised collard greens.", price: 27, pairsWith: "Clear Day" },
+    ],
+  },
+  {
+    section: "Desserts",
+    items: [
+      { name: "Persimmon cobbler", description: "Warm, with a biscuit crust and vanilla ice cream.", price: 10, pairsWith: "Pear Persimmon" },
+      { name: "Nutmeg pecan sandies", description: "A plate of buttery pecan cookies.", price: 11 },
+      { name: "Key lime cheesecake", description: "Graham crust, whipped cream.", price: 10 },
+    ],
+  },
+  {
+    section: "Non-alcoholic drinks",
+    items: [
+      { name: "Southern sweet tea", description: "Brewed every morning.", price: 4.5 },
+      { name: "Berry spritzer", description: "Muddled berries and sparkling water.", price: 4 },
+      { name: "Lemonade", description: "Fresh squeezed.", price: 3.5 },
     ],
   },
   {

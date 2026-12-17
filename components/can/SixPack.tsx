@@ -93,7 +93,7 @@ export function SixPack({ beers, title, className, label }: SixPackProps) {
         </g>
       </g>
       <text x="210" y="206" textAnchor="middle" fill={CREAM} style={{ fontFamily: "var(--font-sans)", fontSize: 8.5, fontWeight: 600, letterSpacing: "0.24em" }}>
-        MYRTLE BEACH BREWING CO.
+        SAME TABLE BREWING CO.
       </text>
       <text x="210" y={232 + headingSize * 0.3} textAnchor="middle" fill={CREAM} style={{ fontFamily: "var(--font-serif)", fontSize: headingSize }}>
         {heading}

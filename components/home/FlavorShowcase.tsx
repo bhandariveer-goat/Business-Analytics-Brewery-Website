@@ -78,7 +78,7 @@ export function FlavorShowcase() {
       <div className="mx-auto grid min-h-[min(88vh,860px)] max-w-[1280px] grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto] px-5 pb-5 pt-7 sm:px-8 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:grid-rows-[1fr_auto] lg:pt-14">
         {/* Words */}
         <div className="relative z-10 flex flex-col justify-center lg:pr-6">
-          <p className="eyebrow text-slate max-sm:hidden">Est. 2026 · Myrtle Beach, South Carolina</p>
+          <p className="eyebrow text-slate max-sm:hidden">Same Table Myrtle Beach · Opened 2026</p>
 
           <div key={beer.slug} className="sm:mt-5" aria-live={running ? "off" : "polite"}>
             <p className="showcase-rise eyebrow inline-flex items-center gap-2 rounded-full bg-shell/85 px-3 py-1.5" style={{ color: beer.colors.ink }}>

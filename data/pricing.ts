@@ -26,7 +26,7 @@ export const KEGS: Record<
 > = {
   sixth: { label: "1/6 barrel keg", shortLabel: "1/6 bbl", gallons: 5.2, pints: 41, price: 95, deposit: 50 },
   half: { label: "1/2 barrel keg", shortLabel: "1/2 bbl", gallons: 15.5, pints: 124, price: 250, deposit: 100 },
-  barrel: { label: "Full barrel", shortLabel: "Full bbl", gallons: 31, pints: 248, price: 500, deposit: 150 },
+  barrel: { label: "Full barrel", shortLabel: "Full bbl", gallons: 31, pints: 248, price: 450, deposit: 150 },
 };
 
 export const KEG_ORDER: KegSize[] = ["sixth", "half", "barrel"];

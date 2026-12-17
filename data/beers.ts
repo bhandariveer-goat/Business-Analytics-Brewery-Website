@@ -18,6 +18,12 @@ export type Illustration =
   | "strawberry"
   | "watermelon"
   | "apple"
+  | "pear"
+  | "mint"
+  | "berries"
+  | "peach"
+  | "fig"
+  | "grapes"
   | "wave"
   | "seaOats"
   | "sunset"
@@ -74,10 +80,10 @@ export const SEASONS: Record<
   Season,
   { label: string; months: string; fruit: string }
 > = {
-  winter: { label: "Winter", months: "December to February", fruit: "Citrus" },
-  spring: { label: "Spring", months: "March to May", fruit: "Strawberry" },
-  summer: { label: "Summer", months: "June to August", fruit: "Watermelon" },
-  fall: { label: "Fall", months: "September to November", fruit: "Apple" },
+  winter: { label: "Winter", months: "December to February", fruit: "Pear, persimmon and mint" },
+  spring: { label: "Spring", months: "March to May", fruit: "Spring berries" },
+  summer: { label: "Summer", months: "June to August", fruit: "Watermelon and peach" },
+  fall: { label: "Fall", months: "September to November", fruit: "Fig and muscadine" },
 };
 
 export const SEASON_ORDER: Season[] = ["winter", "spring", "summer", "fall"];
@@ -200,120 +206,207 @@ export const BEERS: Beer[] = [
     illustration: "sun",
   },
   {
-    slug: "satsuma-wit",
-    name: "Hollins Point Satsuma Wit",
-    canName: ["Satsuma", "Wit"],
-    style: "Belgian-Style Witbier with Satsumas",
-    canStyle: "Citrus Witbier",
-    abv: 5.0,
+    slug: "pear-persimmon",
+    name: "Pear Persimmon",
+    canName: ["Pear", "Persimmon"],
+    style: "Winter Ale with Pears and Persimmons",
+    canStyle: "Winter Fruit Ale",
+    abv: 6.0,
     category: "seasonal",
     season: "winter",
     availability: "December to February",
-    tagline: "Lowcountry satsumas, coriander and a soft wheat body.",
+    tagline: "Ripe pear, honeyed persimmon and a warm, malty finish.",
     description: [
-      "Satsumas are a cold-hardy mandarin that grows along the South Carolina coast. They ripen in late fall and early winter, when almost nothing else in the state is fruiting, which makes them our winter beer.",
-      "We zest and juice them, add them at the end of the boil with coriander, and ferment with a Belgian wit yeast. It pours pale and hazy and smells like peeling an orange.",
+      "American persimmons grow wild across the Carolinas and only turn sweet after the first frost, which makes them one of the few fruits worth picking in December. We pair them with late pears from the same orchard.",
+      "The base is a copper ale with a little more malt than usual, so it drinks warm without being heavy. Good next to the fire pits on a cold night in the garden.",
     ],
     farm: {
-      name: "Hollins Point Citrus",
-      crop: "Satsuma mandarins",
-      location: "Charleston County, South Carolina",
+      name: "Black Creek Orchard",
+      crop: "Persimmons and pears",
+      location: "Darlington County, South Carolina",
     },
-    pairings: ["Oysters from the roast", "Citrus shrimp salad", "Goat cheese and honey flatbread"],
+    pairings: ["Persimmon cobbler", "Pulled pork sandwich with spiced apple glaze", "Carolina crab cakes"],
     styleNote: {
-      title: "About witbier",
-      body: "Witbier, or white beer, is an old Belgian style brewed with unmalted wheat, orange peel and coriander. The wheat and yeast keep it pale and cloudy. It's lighter than it looks.",
+      title: "About winter fruit ales",
+      body: "Winter ales are usually a bit stronger and maltier than summer beers, with toasty, caramel flavors that fit cold weather. Adding fruit late keeps its aroma bright on top of the heavier malt.",
     },
     kegs: ["sixth", "half"],
-    colors: { band: "#D9782D", ink: "#A9541C", illo: "#D9782D", illo2: "#3F7A52" },
-    illustration: "satsuma",
+    colors: { band: "#C9772F", ink: "#9A5320", illo: "#BFAE48", illo2: "#3F7A52" },
+    illustration: "pear",
   },
   {
-    slug: "strawberry-wheat",
-    name: "Red Clay Strawberry Wheat",
-    canName: ["Strawberry", "Wheat"],
-    style: "American Wheat Ale with Strawberries",
-    canStyle: "Fruited Wheat",
+    slug: "freezing-winter-mint",
+    name: "Freezing Winter Mint",
+    canName: ["Winter", "Mint"],
+    style: "Pale Ale with Mint and Green Apple",
+    canStyle: "Mint Pale Ale",
+    abv: 5.2,
+    category: "seasonal",
+    season: "winter",
+    availability: "December to February",
+    tagline: "Cool mint, tart green apple and a crisp, clean finish.",
+    description: [
+      "Our holiday beer. We steep fresh mint after the boil, the way you'd make tea, and add pressed green apple during fermentation for a little tartness.",
+      "The mint is cool, not toothpaste. It's light enough for a holiday party that starts at noon.",
+    ],
+    farm: {
+      name: "Oak Hollow Herb Farm",
+      crop: "Mint",
+      location: "Lexington County, South Carolina",
+    },
+    pairings: ["Classic hush puppies", "Mustard-glazed salmon", "Key lime cheesecake"],
+    styleNote: {
+      title: "About herbs in beer",
+      body: "Before hops became standard, brewers flavored beer with herbs of all kinds. Mint is delicate, so we add it once the wort has cooled a little, which keeps the fresh smell and avoids a cooked, bitter taste.",
+    },
+    kegs: ["sixth", "half"],
+    colors: { band: "#5E9E8A", ink: "#3D6E60", illo: "#5E9E8A", illo2: "#9BBF5A" },
+    illustration: "mint",
+  },
+  {
+    slug: "berry-bloom",
+    name: "Berry Bloom",
+    canName: ["Berry", "Bloom"],
+    style: "Wheat Ale with Spring Berries",
+    canStyle: "Mixed Berry Wheat",
     abv: 4.8,
     category: "seasonal",
     season: "spring",
     availability: "March to May",
-    tagline: "Ripe strawberry, a light wheat body and a dry finish.",
+    tagline: "Strawberry, blackberry and blueberry over a soft wheat body.",
     description: [
-      "South Carolina strawberries come in from late March into May, and we time the batch to the first big pick. Every barrel gets a little over two pounds of whole berries.",
-      "It's pink, it smells like a pick-your-own field, and it finishes dry, so it never tastes like candy.",
+      "Spring is berry season in South Carolina, starting with strawberries in late March. Berry Bloom uses whatever our farm has the most of that week, so each batch leans a little differently.",
+      "It's pink-purple, fruity on the nose and dry at the end. It's our beer for the Same Table St. Patrick's celebration and the first warm weekends in the garden.",
     ],
     farm: {
       name: "Red Clay Berry Farm",
-      crop: "Strawberries",
+      crop: "Strawberries, blackberries and blueberries",
       location: "Conway, South Carolina",
     },
-    pairings: ["Spinach salad with pecans", "Chicken salad sandwich", "Strawberry shortcake"],
+    pairings: ["Pigs in a blanket", "Southern shrimp and grits", "Key lime cheesecake"],
     styleNote: {
       title: "About fruited wheat ales",
       body: "American wheat ales use plenty of wheat malt for a light, slightly bready body and a clean yeast that stays out of the way. That leaves room for fruit. We add the berries after the main fermentation so the yeast doesn't carry off their aroma.",
     },
     kegs: ["sixth", "half"],
-    colors: { band: "#C4424E", ink: "#A3313D", illo: "#C4424E", illo2: "#3F7A52" },
-    illustration: "strawberry",
+    colors: { band: "#B0435E", ink: "#8E3049", illo: "#B0435E", illo2: "#3F7A52" },
+    illustration: "berries",
   },
   {
-    slug: "watermelon-gose",
-    name: "Cypress Row Watermelon Gose",
-    canName: ["Watermelon", "Gose"],
-    style: "Gose with Watermelon and Sea Salt",
-    canStyle: "Watermelon Gose",
-    abv: 4.4,
+    slug: "watermelon-blueberry",
+    name: "Watermelon Blueberry",
+    canName: ["Watermelon", "Blueberry"],
+    style: "Wheat Ale with Watermelon and Blueberries",
+    canStyle: "Watermelon Wheat",
+    abv: 4.6,
     category: "seasonal",
     season: "summer",
     availability: "June to August",
-    tagline: "Fresh watermelon, a pinch of sea salt and a tart finish.",
+    tagline: "Juicy watermelon, a little blueberry and a dry finish.",
     description: [
-      "This one is for a 95-degree afternoon. We press melons from our partner farm and add the juice to a gose, a German style brewed with salt and coriander and soured a little.",
-      "The salt makes the melon taste sweeter, the same trick as salting a slice at a cookout.",
+      "Made with Charleston Gray, a long, sweet watermelon first bred in Charleston in the 1950s. We press the melons and add the juice after fermentation, with a smaller amount of blueberries for color and a bit of tartness.",
+      "It tastes like sitting on the porch at sunset in July, which is the whole idea.",
     ],
     farm: {
       name: "Cypress Row Melons",
-      crop: "Watermelons",
+      crop: "Charleston Gray watermelons",
       location: "Hampton County, South Carolina",
     },
-    pairings: ["Grilled fish tacos", "Watermelon and feta salad", "Fried green tomatoes"],
+    pairings: ["Carolina crab cakes", "Mustard-glazed salmon", "Berry spritzer for the kids"],
     styleNote: {
-      title: "About gose",
-      body: "Gose (say GO-zuh) comes from Goslar and Leipzig in Germany. It's a wheat beer with salt and coriander, soured with lactic bacteria, low in alcohol and very refreshing. Ours is only lightly tart.",
+      title: "About fruit in summer beers",
+      body: "Watermelon is mostly water, so its flavor is easy to lose. Adding the juice once fermentation is finished, and keeping the beer light, lets the melon come through instead of being covered by malt.",
     },
     kegs: ["sixth", "half"],
-    colors: { band: "#3F7A52", ink: "#3F7A52", illo: "#E8909A", illo2: "#3F7A52" },
+    colors: { band: "#4A5FA0", ink: "#3B4C85", illo: "#E8909A", illo2: "#3F7A52" },
     illustration: "watermelon",
   },
   {
-    slug: "apple-saison",
-    name: "Ridgeview Apple Saison",
-    canName: ["Apple", "Saison"],
-    style: "Farmhouse Saison with Upstate Apples",
-    canStyle: "Apple Saison",
-    abv: 5.8,
+    slug: "georgia-sunshine",
+    name: "Georgia Sunshine",
+    canName: ["Georgia", "Sunshine"],
+    style: "Blonde Ale with Peaches and Oranges",
+    canStyle: "Peach Orange Blonde",
+    abv: 5.0,
+    category: "seasonal",
+    season: "summer",
+    availability: "June to August",
+    tagline: "Yellow peach and orange, sweet up front and crisp at the end.",
+    description: [
+      "Southern yellow peaches and Florida oranges go into a light blonde ale. The peach gives it body and the orange keeps it bright.",
+      "This is the one to order when it's 95 degrees out and you want something cold that still tastes like fruit.",
+    ],
+    farm: {
+      name: "Saluda Ridge Peaches",
+      crop: "Yellow peaches",
+      location: "Saluda County, South Carolina",
+    },
+    pairings: ["Southern shrimp and grits", "Pulled pork sandwich with spiced apple glaze", "Lemonade for the kids"],
+    styleNote: {
+      title: "About blonde ales",
+      body: "Blonde ales are pale, light and lightly hopped, one of the easiest styles to drink. That simple base is good for fruit, because there's little malt or bitterness to compete with it.",
+    },
+    kegs: ["sixth", "half"],
+    colors: { band: "#E39B3A", ink: "#A9601C", illo: "#E8A04A", illo2: "#3F7A52" },
+    illustration: "peach",
+  },
+  {
+    slug: "fig-jam-nectar",
+    name: "Fig Jam Nectar",
+    canName: ["Fig Jam", "Nectar"],
+    style: "Brown Ale with Figs and Sorghum",
+    canStyle: "Fig Brown Ale",
+    abv: 6.2,
     category: "seasonal",
     season: "fall",
     availability: "September to November",
-    tagline: "Pressed Upstate apples, peppery yeast and a crisp, dry finish.",
+    tagline: "Ripe fig, sweet sorghum and toasted malt. Cozy and earthy.",
     description: [
-      "South Carolina's apples grow in the Upstate, near the Blue Ridge, and the harvest runs from late summer through October. We press fresh apples and ferment the juice with a farmhouse saison yeast that adds a little pepper and clove.",
-      "It's dry and bright, closer to a good cider than a pumpkin beer.",
+      "Figs grow in backyards all over the Lowcountry and ripen at the end of summer. We cook them down with sweet sorghum molasses, our secret ingredient, and add them to a brown ale.",
+      "It's rich without being sweet. Good for walking through falling leaves and corn mazes in October.",
     ],
     farm: {
-      name: "Ridgeview Orchard",
-      crop: "Apples",
-      location: "Oconee County, South Carolina",
+      name: "Wild Fig Farm",
+      crop: "Figs",
+      location: "Berkeley County, South Carolina",
     },
-    pairings: ["Pork chop with apple butter", "Sharp cheddar board", "Sweet potato fries"],
+    pairings: ["Pulled pork sandwich with spiced apple glaze", "Nutmeg pecan sandies", "Persimmon cobbler"],
     styleNote: {
-      title: "About saisons",
-      body: "Saisons began as farmhouse beers in Wallonia, the French-speaking part of Belgium, brewed in the cool months for farmworkers to drink at harvest. The yeast does most of the work: it ferments very dry and gives spicy, fruity flavors.",
+      title: "About brown ales",
+      body: "Brown ales get their color and nutty, toasty taste from darker roasted malts. They're smooth and not very bitter, so dried and cooked fruits like fig fit them well.",
     },
     kegs: ["sixth", "half"],
-    colors: { band: "#C49A2F", ink: "#8A6A14", illo: "#C4424E", illo2: "#3F7A52" },
-    illustration: "apple",
+    colors: { band: "#6B3A5A", ink: "#6B3A5A", illo: "#7A4466", illo2: "#3F7A52" },
+    illustration: "fig",
+  },
+  {
+    slug: "misty-muscadine",
+    name: "Misty Muscadine",
+    canName: ["Misty", "Muscadine"],
+    style: "Sour Ale with Muscadine Grapes",
+    canStyle: "Muscadine Sour",
+    abv: 5.5,
+    category: "seasonal",
+    season: "fall",
+    availability: "September to November",
+    tagline: "Thick-skinned Southern grapes, a little tart and very rich.",
+    description: [
+      "Muscadines are a grape native to the Southeast. They have thick skins that hold up to the humidity, and a deep, musky flavor you won't find in grocery store grapes.",
+      "We crush them, skins and all, into a lightly sour ale. The skins give it a dense, rich edge and a purple color.",
+    ],
+    farm: {
+      name: "Pee Dee Vineyard",
+      crop: "Muscadine grapes",
+      location: "Marion County, South Carolina",
+    },
+    pairings: ["Carolina crab cakes", "Southern shrimp and grits", "Key lime cheesecake"],
+    styleNote: {
+      title: "About sour ales",
+      body: "Sour ales get their tartness from lactic acid bacteria, the same kind used to make yogurt. Ours is only lightly sour, enough to make the grape flavor stand out.",
+    },
+    kegs: ["sixth", "half"],
+    colors: { band: "#4B3B6B", ink: "#4B3B6B", illo: "#5B4A85", illo2: "#3F7A52" },
+    illustration: "grapes",
   },
 ];
 
@@ -324,13 +417,19 @@ export function getBeer(slug: string): Beer | undefined {
 export const CORE_BEERS = BEERS.filter((b) => b.category === "core");
 export const SEASONAL_BEERS = BEERS.filter((b) => b.category === "seasonal");
 
-/** The seasonal beer that is out right now. */
-export const CURRENT_SEASONAL = SEASONAL_BEERS.find(
-  (b) => b.season === CURRENT_SEASON,
-)!;
+/** Every seasonal beer that is out right now (most seasons have two). */
+export const CURRENT_SEASONALS = SEASONAL_BEERS.filter((b) => b.season === CURRENT_SEASON);
+
+/** The featured seasonal: the first one listed for this season. */
+export const CURRENT_SEASONAL = CURRENT_SEASONALS[0];
+
+/** The seasonals for a given season. */
+export function seasonalsFor(season: Season): Beer[] {
+  return SEASONAL_BEERS.filter((b) => b.season === season);
+}
 
 /** Beers you can buy right now: the year-round beers plus this season's. */
-export const AVAILABLE_BEERS = [CURRENT_SEASONAL, ...CORE_BEERS];
+export const AVAILABLE_BEERS = [...CURRENT_SEASONALS, ...CORE_BEERS];
 
 export function isAvailable(beer: Beer): boolean {
   return beer.category === "core" || beer.season === CURRENT_SEASON;

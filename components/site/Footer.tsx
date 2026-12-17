@@ -36,7 +36,7 @@ export function Footer() {
     <footer className="on-navy mt-auto bg-navy text-[#d7deE8]">
       <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.2fr_2fr] lg:py-20">
         <div>
-          <Crest className="size-32" color="#FBF8F1" background="#13294B" title="Myrtle Beach Brewing Co. crest" />
+          <Crest className="size-32" color="#FBF8F1" background="#13294B" title="Same Table Brewing Co. crest" />
           <p className="mt-6 max-w-[320px] text-[0.95rem] leading-relaxed">
             A brewery and beer garden a few blocks from the ocean. Kids welcome, dogs on leashes welcome, sandy feet welcome.
           </p>

@@ -78,7 +78,7 @@ export function CanArt({ beer, shadow = true, cold = false }: { beer: Beer; shad
           fill={NAVY}
           style={{ fontFamily: "var(--font-sans)", fontSize: 3.7, fontWeight: 600, letterSpacing: "0.2em" }}
         >
-          MYRTLE BEACH BREWING CO.
+          SAME TABLE BREWING CO.
         </text>
 
         {/* Beer name */}
