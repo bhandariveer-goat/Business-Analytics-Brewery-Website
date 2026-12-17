@@ -11,9 +11,9 @@ import type { KegSize } from "./beers";
 /** One-time purchases. */
 export const PRICES = {
   /** 6-pack of 12 oz cans, one beer. */
-  sixPack: 15.99,
+  sixPack: 18.0,
   /** Mix-and-match 6-pack, any 6 cans from beers that are in stock. */
-  mixSix: 16.99,
+  mixSix: 18.99,
 } as const;
 
 /**
@@ -34,7 +34,7 @@ export const KEG_ORDER: KegSize[] = ["sixth", "half", "barrel"];
 /** Delivery and shipping fees. */
 export const SHIPPING_RATES = {
   /** Ship to my home: flat rate for each six-pack in the box. */
-  flatRatePerSixPack: 6.99,
+  flatRatePerSixPack: 12.99,
   /** Local delivery (Myrtle Beach area) for six-packs, per order. */
   localDeliveryFee: 5.0,
   /** Local delivery when the order includes kegs, per order. */
