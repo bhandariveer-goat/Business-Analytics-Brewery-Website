@@ -33,7 +33,7 @@ export default function HomePage() {
           </h2>
           <div data-reveal style={{ ["--reveal-delay" as string]: "120ms" }}>
             <p className="text-lg text-harbor">
-              Four beers we pour all year, plus one seasonal named for the farm that grew its fruit. The kitchen cooks from the same farms. Kids, grandparents and leashed dogs are all welcome.
+              Four beers we pour all year, plus seasonals brewed with fruit from small South Carolina farms. The kitchen cooks from the same farms. Kids, grandparents and leashed dogs are all welcome.
             </p>
             <p className="mt-5 flex items-center gap-2 text-sm text-slate">
               <ClockIcon className="size-4" />
@@ -85,7 +85,7 @@ export default function HomePage() {
 
           <div className="mt-20 border-t border-driftwood pt-12">
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <SectionHeading eyebrow="Four seasons, four farms" title="A new fruit every three months" lead="Each seasonal is brewed with one fruit from one South Carolina farm, and named for that farm." />
+              <SectionHeading eyebrow="Four seasons, seven seasonals" title="New flavors every three months" lead="Each season brings new beers made with fruit from small farms in the region. The farm is printed on every can." />
             </div>
             <SeasonRow />
           </div>
@@ -101,7 +101,7 @@ export default function HomePage() {
               All beers <ArrowRight className="size-4" />
             </ButtonLink>
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
             {AVAILABLE_BEERS.map((beer, i) => (
               <BeerCard key={beer.slug} beer={beer} index={i} />
             ))}
@@ -118,7 +118,7 @@ export default function HomePage() {
               alt="Hands picking ripe satsumas into a wooden crate between rows of citrus trees"
               className="aspect-[4/5] sm:row-span-2"
               position="38% 50%"
-              caption={`Satsumas at ${seasonal.farm.name}, late November`}
+              caption="Picking fruit for this season's beer"
             />
             <Photo src="/images/brewer-zest.jpg" alt="A brewer pouring fresh citrus zest into a steaming steel kettle" className="hidden aspect-square sm:block" position="68% 50%" sizes="25vw" />
             <div className="relative hidden aspect-square items-end justify-center gap-1 overflow-hidden rounded-[var(--radius-card)] bg-navy px-4 pb-5 pt-8 sm:flex">
@@ -130,10 +130,10 @@ export default function HomePage() {
             <SectionHeading id="farm-title" eyebrow="Farm to can" title="We know the people who grow our fruit" />
             <div className="prose-body mt-6 max-w-[560px] text-[1.05rem] text-harbor">
               <p>
-                A lot of fruit beer is made with purée shipped in a drum. Ours starts in a field we can drive to. Each season we buy from one South Carolina farm, pick up the fruit ourselves, and put the farm&apos;s name on the can.
+                A lot of fruit beer is made with purée shipped in a drum. Ours starts in a field we can drive to. Each season we buy from small farms in the region, pick up the fruit ourselves, and put the farm&apos;s name on the can.
               </p>
               <p>
-                That means the beer changes a little each year with the harvest. A wet spring makes a softer strawberry. We think that&apos;s the point.
+                That means the beer changes a little each year with the harvest. A wet spring makes softer berries. We think that&apos;s the point.
               </p>
             </div>
             <ol className="mt-10 grid gap-0 border-l border-driftwood">

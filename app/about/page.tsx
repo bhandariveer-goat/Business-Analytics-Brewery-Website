@@ -4,10 +4,11 @@ import { Can } from "@/components/can/Can";
 import { Crest } from "@/components/brand/Crest";
 import { Container, Photo, SectionHeading } from "@/components/ui/layout";
 import { BEERS, SEASONS } from "@/data/beers";
+import { BREWING_SITES, LOCATIONS, MISSION, TEAM } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Our Story",
-  description: "Why we built a family beer garden in Myrtle Beach, and the South Carolina farms that grow our fruit and grain.",
+  description: "Same Table Brewing Co.: our mission, our four taprooms, the team, and the South Carolina farms that grow our fruit and grain.",
 };
 
 export default function AboutPage() {
@@ -16,29 +17,71 @@ export default function AboutPage() {
       <section className="pb-16 pt-12 lg:pb-24 lg:pt-16">
         <Container className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <div>
-            <SectionHeading as="h1" eyebrow="Our story" title="A brewery for the people who actually live and vacation here" />
+            <SectionHeading as="h1" eyebrow="Our story" title="Everyone gets a seat at the same table" />
             <div className="prose-body mt-8 max-w-[600px] text-[1.08rem] text-harbor">
+              <p>{MISSION.company}</p>
+              <p>{MISSION.myrtleBeach}</p>
               <p>
-                Myrtle Beach gets millions of visitors a year, and most of them are families. Yet a lot of the places to get a good beer are dark rooms with a TV on every wall. We wanted somewhere you could bring your parents, your kids and your golf foursome, and where the beer would be worth the trip on its own.
-              </p>
-              <p>
-                So the garden came first. Shade, picnic tables, a fenced play area you can see from your seat, and a kitchen that cooks real food. Then the beer: four we&apos;d happily drink every day, and one seasonal that changes with the South Carolina harvest.
-              </p>
-              <p>
-                We call it affordable luxury, which mostly means paying attention to small things. Cold glasses. A clean restroom with a changing table. A six-pack that costs what a six-pack should and still looks good on the counter. A name on every can for the farm that grew what&apos;s inside it.
+                Myrtle Beach is our fourth taproom. We had no regulars here, so we built the place we&apos;d want to bring our own families to: shade, picnic tables, a fenced play area you can see from your seat, quiet afternoons, and a kitchen cooking shrimp and grits, crab cakes and red rice. We call it affordable luxury, which mostly means paying attention to small things.
               </p>
             </div>
           </div>
           <div className="grid gap-4 self-start">
-            <Photo src="/images/brewer-zest.jpg" alt="Our brewer pouring citrus zest into the kettle on a brew day" className="aspect-[4/5]" position="66% 50%" caption="Brew day: satsuma zest going into the kettle." priority />
+            <Photo src="/images/brewer-zest.jpg" alt="Our brewer pouring citrus zest into the kettle on a brew day" className="aspect-[4/5]" position="66% 50%" caption="Brew day: fresh fruit going into the kettle." priority />
             <Photo src="/images/farm-satsumas.jpg" alt="Satsumas being picked into a wooden crate" className="aspect-[16/10]" position="40% 50%" />
             <div className="flex items-center gap-5 rounded-[var(--radius-card)] bg-dune p-5">
               <Crest className="size-20 shrink-0" title="" background="#EFE7D6" />
               <p className="text-harbor">
-                Our crest is a cabbage palmetto, the state tree, standing over the surf. <span className="font-semibold text-navy">Est. 2026.</span>
+                Our crest is a cabbage palmetto, the state tree, standing over the surf. <span className="font-semibold text-navy">Myrtle Beach, opened 2026.</span>
               </p>
             </div>
           </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="locations-title" className="border-t border-driftwood py-16 lg:py-24">
+        <Container>
+          <SectionHeading id="locations-title" eyebrow="Our taprooms" title="Four cities, one table" lead="Each taproom is built for the city it serves. Here's what each one taught us." />
+          <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {LOCATIONS.map((l) => (
+              <li key={l.city} className="rounded-[var(--radius-card)] bg-shell p-5 ring-1 ring-driftwood">
+                <p className="eyebrow text-slate">Opened {l.opened}</p>
+                <h3 className="mt-1 text-[1.3rem]">{l.city}</h3>
+                <p className="mt-3 text-sm text-harbor">{l.body}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section aria-labelledby="brewing-title" className="border-t border-driftwood bg-dune py-16 lg:py-24">
+        <Container className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
+          <SectionHeading id="brewing-title" eyebrow="How we brew" title="Brewed inland, poured on the coast" />
+          <div className="prose-body max-w-[560px] text-[1.05rem] text-harbor">
+            <p>
+              We don&apos;t brew behind the bar. Our beer is made at three brewing sites in {BREWING_SITES.slice(0, -1).join(", ")} and {BREWING_SITES[BREWING_SITES.length - 1]}, where rent is low and there&apos;s room for tanks, then trucked to Myrtle Beach. That keeps the garden a garden instead of a factory floor.
+            </p>
+            <p>
+              Every month we buy at least 200 pounds of malt from each of three South Carolina maltsters to support the state&apos;s grain growers. We plan which site brews what, and which malt goes where, to keep the cost of malt and trucking as low as we can.
+            </p>
+            <p>
+              Extra barrels go to bars around the state, from Greenville to Hilton Head. It&apos;s a small part of our sales, but it&apos;s how people hear about us before they ever reach the beach.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="team-title" className="border-t border-driftwood py-16 lg:py-24">
+        <Container>
+          <SectionHeading id="team-title" eyebrow="Meet the team" title="The people at the table" />
+          <ul className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3">
+            {TEAM.map((t) => (
+              <li key={t.name} className="rounded-[var(--radius-card)] bg-shell p-5 ring-1 ring-driftwood">
+                <p className="font-serif text-[1.35rem] text-navy">{t.name}</p>
+                <p className="mt-1 text-sm text-harbor">{t.role}</p>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

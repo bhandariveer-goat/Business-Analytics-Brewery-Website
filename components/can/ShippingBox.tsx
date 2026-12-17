@@ -44,7 +44,7 @@ export function ShippingBox({ beers, className = "" }: { beers: Beer[]; classNam
         </g>
       </g>
       <text x="300" y="104" textAnchor="middle" fill="#13294B" opacity="0.85" style={{ fontFamily: "var(--font-sans)", fontSize: 9, fontWeight: 600, letterSpacing: "0.24em" }}>
-        MYRTLE BEACH BREWING CO. · PLEASE RECYCLE
+        SAME TABLE BREWING CO. · PLEASE RECYCLE
       </text>
       {/* Box walls */}
       <rect x="92" y="110" width="416" height="270" fill="#B38B5D" />

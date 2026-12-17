@@ -1,4 +1,4 @@
-# Myrtle Beach Brewing Co. website
+# Same Table Brewing Co. website
 
 A school business-plan project: the website for a family-friendly brewery and beer garden in Myrtle Beach, SC. The shop, checkout and memberships work end to end, but they are demos. No card is collected, nothing is charged or shipped, and everything you "buy" or "join" is saved in your own browser only.
 

@@ -1,7 +1,7 @@
 import { DEF } from "@/components/can/geometry";
 
 /**
- * Myrtle Beach Brewing Co. crest: a palmetto over three waves inside a
+ * Same Table Brewing Co. crest: a palmetto over three waves inside a
  * double ring. Drawn from scratch in SVG.
  *
  * `variant="full"` has ring text and is for sizes of about 96px and up.
@@ -89,7 +89,7 @@ export function Crest({
   color = "#13294B",
   background = "#F7F2E8",
   className,
-  title = "Myrtle Beach Brewing Co. crest, established 2026, Myrtle Beach, South Carolina",
+  title = "Same Table Brewing Co. crest, established 2026, Myrtle Beach, South Carolina",
 }: CrestProps) {
   const style = { ["--crest-bg" as string]: background === "none" ? "#F7F2E8" : background };
 
@@ -116,7 +116,7 @@ export function Crest({
         style={{ fontFamily: "var(--font-serif)", fontSize: 13, letterSpacing: "0.07em" }}
       >
         <textPath href={`#${DEF.crestTop}`} startOffset="50%" textAnchor="middle">
-          MYRTLE BEACH BREWING CO.
+          SAME TABLE BREWING CO.
         </textPath>
       </text>
       <text

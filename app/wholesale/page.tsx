@@ -44,7 +44,7 @@ export default function WholesalePage() {
               </ButtonLink>
             </div>
           </div>
-          <Photo src="/images/brewer-zest.jpg" alt="A brewer adding fresh citrus zest to a steel brew kettle" className="aspect-[4/3]" position="60% 50%" caption="Every keg is brewed and filled here in Myrtle Beach." priority />
+          <Photo src="/images/brewer-zest.jpg" alt="A brewer adding fresh citrus zest to a steel brew kettle" className="aspect-[4/3]" position="60% 50%" caption="Brewed at our sites in Greer, Barnwell and Newberry, and trucked to the coast." priority />
         </Container>
       </section>
 
@@ -124,9 +124,9 @@ export default function WholesalePage() {
               </tbody>
             </table>
             <div className="mt-8 flex items-center gap-5 rounded-[var(--radius-card)] bg-dune p-5">
-              <Can beer={getBeer("satsuma-wit")!} labelled={false} className="w-14 shrink-0" />
+              <Can beer={getBeer("watermelon-blueberry")!} labelled={false} className="w-14 shrink-0" />
               <p className="text-harbor">
-                <span className="font-semibold text-navy">Seasonal allocation.</span> Trade members get kegs of every seasonal set aside before it goes on sale to anyone else, so you won&apos;t run dry halfway through strawberry season.
+                <span className="font-semibold text-navy">Seasonal allocation.</span> Trade members get kegs of every seasonal set aside before it goes on sale to anyone else, so you won&apos;t run dry halfway through watermelon season.
               </p>
             </div>
           </div>

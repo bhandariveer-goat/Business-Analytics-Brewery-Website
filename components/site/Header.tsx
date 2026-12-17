@@ -6,14 +6,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Crest } from "@/components/brand/Crest";
 import { BagIcon, CloseIcon, MenuIcon, UserIcon } from "@/components/ui/icons";
 import { countItems, useCart } from "@/lib/cart";
-import { CURRENT_SEASON, CURRENT_SEASONAL, SEASONS } from "@/data/beers";
+import { CURRENT_SEASON, CURRENT_SEASONAL, CURRENT_SEASONALS, SEASONS } from "@/data/beers";
 import { NAV } from "./nav";
 
 function Wordmark({ compact = false }: { compact?: boolean }) {
   return (
     <span className="flex flex-col leading-none">
-      <span className={`font-serif ${compact ? "text-[1.05rem]" : "text-[1.2rem]"} tracking-[-0.01em] text-navy`}>Myrtle Beach</span>
-      <span className="mt-1 text-[0.62rem] font-semibold tracking-[0.24em] text-slate">BREWING CO.</span>
+      <span className={`font-serif ${compact ? "text-[1.05rem]" : "text-[1.2rem]"} tracking-[-0.01em] text-navy`}>Same Table</span>
+      <span className="mt-1 text-[0.62rem] font-semibold tracking-[0.24em] text-slate">BREWING CO. · MYRTLE BEACH</span>
     </span>
   );
 }
@@ -67,16 +67,16 @@ export function Header() {
         <div className="mx-auto flex max-w-[1200px] items-center justify-center gap-2 px-5 py-2 text-center text-[0.82rem] sm:px-8">
           <span className="size-2 shrink-0 rounded-full" style={{ background: CURRENT_SEASONAL.colors.band }} aria-hidden="true" />
           <span>
-            {SEASONS[CURRENT_SEASON].label} seasonal: {CURRENT_SEASONAL.canName.join(" ")} is out now.{" "}
-            <Link href={`/beers/${CURRENT_SEASONAL.slug}`} className="font-semibold underline underline-offset-2">
-              See the beer
+            {SEASONS[CURRENT_SEASON].label} {CURRENT_SEASONALS.length > 1 ? "seasonals" : "seasonal"}: {CURRENT_SEASONALS.map((b) => b.name).join(" and ")} {CURRENT_SEASONALS.length > 1 ? "are" : "is"} out now.{" "}
+            <Link href={CURRENT_SEASONALS.length > 1 ? "/beers" : `/beers/${CURRENT_SEASONAL.slug}`} className="font-semibold underline underline-offset-2">
+              {CURRENT_SEASONALS.length > 1 ? "See the beers" : "See the beer"}
             </Link>
           </span>
         </div>
       </div>
       <header className="sticky top-0 z-40 border-b border-driftwood bg-sand">
         <div className="mx-auto flex h-[68px] max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8 lg:h-[76px]">
-          <Link href="/" className="flex items-center gap-3 rounded-md" aria-label="Myrtle Beach Brewing Co., home">
+          <Link href="/" className="flex items-center gap-3 rounded-md" aria-label="Same Table Brewing Co. Myrtle Beach, home">
             <Crest variant="compact" className="size-10 lg:size-11" title="" />
             <Wordmark />
           </Link>

@@ -20,11 +20,11 @@ const sans = Figtree({
 
 export const metadata: Metadata = {
   title: {
-    default: "Myrtle Beach Brewing Co. | Beer garden and brewery in Myrtle Beach, SC",
-    template: "%s | Myrtle Beach Brewing Co.",
+    default: "Same Table Brewing Co. Myrtle Beach | Beer garden and brewery",
+    template: "%s | Same Table Brewing Co.",
   },
   description:
-    "A family-friendly brewery and beer garden in Myrtle Beach, South Carolina. Seasonal beers brewed with fruit from South Carolina farms.",
+    "Same Table Brewing Co. in Myrtle Beach, South Carolina: a beer garden built for every age, Carolina food, and seasonal beer brewed with Carolina grain and fruit from small regional farms.",
 };
 
 export const viewport: Viewport = {

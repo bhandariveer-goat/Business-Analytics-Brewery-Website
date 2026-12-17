@@ -1,6 +1,6 @@
 # Farm partners
 
-The website names a farm on every can. Those names (Hollins Point Citrus, Red Clay Berry Farm and so on) are fictional, because Myrtle Beach Brewing Co. has no signed partners yet, and printing a real farm's name would tell visitors that farm supplies us when it doesn't.
+The website names a farm on every can. Those names (Hollins Point Citrus, Red Clay Berry Farm and so on) are fictional, because Same Table Brewing Co. has no signed partners yet, and printing a real farm's name would tell visitors that farm supplies us when it doesn't.
 
 Below are real South Carolina farms worth contacting for each beer, from a web search on December 16, 2026. None of them has been contacted. Before putting a real name on the site, get the farm's written OK, then change `farm.name`, `farm.location` and the seasonal beer's `name` in `data/beers.ts`.
 

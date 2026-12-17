@@ -66,7 +66,7 @@ export default function VisitPage() {
             sizes="(min-width: 640px) 66vw, 100vw"
           />
           <div className="grid gap-4">
-            <Photo src="/images/brewer-zest.jpg" alt="A brewer adding citrus zest to the kettle" className="aspect-[4/3]" position="66% 50%" caption="Brewed behind the bar." sizes="(min-width: 640px) 33vw, 100vw" />
+            <Photo src="/images/brewer-zest.jpg" alt="A brewer adding citrus zest to the kettle" className="aspect-[4/3]" position="66% 50%" caption="Brewed at our South Carolina brewing sites." sizes="(min-width: 640px) 33vw, 100vw" />
             <div className="flex aspect-[4/3] items-end justify-center overflow-hidden rounded-[var(--radius-card)] bg-navy px-6 pt-6">
               {AVAILABLE_BEERS.map((b, i) => (
                 <Can key={b.slug} beer={b} labelled={false} cold={i === 0} className={`h-[88%] w-auto ${i > 0 ? "-ml-[9%]" : ""}`} />
